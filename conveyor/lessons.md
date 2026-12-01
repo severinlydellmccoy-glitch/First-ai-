@@ -2,6 +2,8 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-11-30 (boss): When the shop has 0 sales with no ads and no pins, rank the owner's top 3 by "helps people find the shop" and cost (publish, free pins, small ads) ahead of fixes on products that make about $0.50 a sale; move those down to "Shop setup" instead of dropping them.
+- 2026-11-30 (finance-chief): When a store-wide ad rule says "hoodies and sweatshirts", check which of them are Christmas designs: after the Christmas stop, only the book sweatshirt and hoodie were left of the live ones, so name the listings in the rule, not the product type.
 - 2026-11-30 (profit-analyst): `profitability.py` (and `conveyor.py` file names) stamp the UTC date, so the 9:17 pm Central run writes tomorrow's date. After running it, set the "read" date in `profitability.md` back to the Central date before handing off.
 - 2026-11-30 (finance-operator): A planned spend line ("ads to Nov 29, about $11") is not spending. Log nothing in the ledger until the owner confirms it, write the cost as "not reported yet (believed $0)", and ask for a one-word "no ads" so the next report can close it.
 

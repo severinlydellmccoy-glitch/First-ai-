@@ -154,35 +154,35 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "29 Nov 2026, after the nightly run";
+const SNAPSHOT = "30 Nov 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 3, lessons: 71, reports: 7, approved: 14, denied: 40, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 0, mediaFinals: 8 };
+const COUNTS = { conveyor: 2, lessons: 77, reports: 7, approved: 14, denied: 40, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 0, mediaFinals: 8 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "26 Nov 2026",
+  updated: "30 Nov 2026",
   next: [
-    ["Before Cyber Monday (Nov 30), say: “publish the 7 drafts and the black and navy cat sweatshirt”, so they can still sell for Christmas (last orders about Dec 8)", "before Nov 30"],
-    ["Say “restore the tote and candle prices” (recommended; also set Printify profit back to 40%) or “hide the tote and candle”", "5 minutes"],
-    ["In Etsy: buyer pays shipping on tote and candle, Offsite Ads off, say no to Cyber Specials on free-shipping listings; then ads at $3 a day on hoodies and sweatshirts", "10 minutes"],
+    ["By about Dec 8, say: “publish the 7 drafts and the black and navy cat sweatshirt” (winter cat and cozy book go up first; they sell into January)", "by Dec 8"],
+    ["Post the free Pinterest pins, 1 or 2 a day, starting with the book pins (media/final/pinterest/)", "5 min a day"],
+    ["Etsy settings (buyer pays shipping on tote and candle, Offsite Ads off, no Cyber Specials), then ads at $3 a day on the book sweatshirt and hoodie only", "10 minutes"],
   ],
-  done: ["Cyber Week fee check: no Etsy fee change found", "Tote and candle advice confirmed", "13 products checked OK"],
+  done: ["Weekly money review: 0 orders, $0 spent", "New ad rule: no ads on Christmas designs from Dec 1", "Profit table checked: nothing moved"],
   goal: "Both sweatshirts live by Black Friday, Nov 27. Last safe day for Christmas: about Dec 1.",
 };
 
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
-  core: { manager: "Boss", doing: "No new designs. Moved your “publish” ask from Black Friday to Cyber Monday (Nov 30), still one message for 7 drafts plus the dark cat sweatshirt colors. Added: say no to Etsy's Cyber Specials sale on free-shipping listings.", why: "Black Friday passes tomorrow without a “publish”; Cyber Monday and Christmas orders are next.", next: "You: “publish” before Nov 30, and “restore” or “hide” for the tote and candle.", updated: "Nov 26, 10:00 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 71 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Nov 26, 10:00 pm" },
-  research: { manager: "Lab Manager", doing: "Resting. The Nov 25 post-Christmas check is still fresh.", why: "Nothing new was asked of the Scout.", next: "Recheck Valentine and January ideas Dec 28 to Jan 2.", updated: "Nov 26, 10:00 pm" },
-  prospecting: { manager: "Hub Manager", doing: "Checked Etsy fees for Cyber Week: no fee change found (Etsy's own pages couldn't be opened, so unconfirmed). Joining Etsy's Cyber Specials discount would push free-shipping sweatshirts below our $6 profit floor.", why: "You asked us to keep an eye on what helps the shop sell.", next: "Service ideas wait until January.", updated: "Nov 26, 10:00 pm" },
-  art: { manager: "Studio Manager", doing: "Resting. The winter cat is finished.", why: "No new design was picked.", next: "Wait for the Boss's next pick.", updated: "Nov 26, 10:00 pm" },
-  media: { manager: "Bay Manager", doing: "Resting. Every finished design has its listing text.", why: "Nothing new to write.", next: "Next listing after the next design.", updated: "Nov 26, 10:00 pm" },
-  sales: { manager: "Dock Manager", doing: "13 products in Printify, all checked OK: 5 live, sticker hidden, 7 unpublished drafts. 0 orders. Tote $12.08 and candle $16.93, unchanged since the reset.", why: "Nothing goes live and no price changes without your OK.", next: "You: one “publish” message before Cyber Monday.", updated: "Nov 26, 10:00 pm" },
-  observatory: { manager: "Finance Chief", doing: "Confirmed the tote and candle advice: restore $16.11 and $22.58 (and Printify profit back to 40%) or hide both. No ads on tote, candle or sticker. Ad stop rules unchanged.", why: "Printify's reset left them at about $0.50 profit a sale.", next: "Weekly money review Monday, Nov 30.", updated: "Nov 26, 10:00 pm" },
-  fixit: { manager: "Division Manager", doing: "Closed the finished Black Friday job. One job left, waiting on your words: “publish”, and “restore” or “hide” for the tote and candle.", why: "It can't act on those without you.", next: "Publish all 7 drafts once you say “publish”.", updated: "Nov 28, 10:00 pm" },
-  vault: { manager: "Vault Manager", doing: "Week-ahead report: the S&P 500 had its best week since April 2025 (+5.6%). Disney passed once; nothing passed twice. Costco, Walmart and Disney ended the week overheated. Built a tool that makes the Sunday table in one step.", why: "You asked for weekly and daily market facts. The safe stays at $0.", next: "7:45 am Monday: the next daily report. Friday Dec 4: the November jobs report.", updated: "Nov 29, 7:45 pm" },
+  core: { manager: "Boss", doing: "No new designs. Rewrote your list: “publish” by about Dec 8 (winter cat and cozy book first), free Pinterest pins moved into the top 3, and this week's money plan from the Finance Chief. The tote and candle question moved to shop setup.", why: "0 sales through Cyber Monday with no ads and no pins means nobody is seeing the shop yet; the designs aren't the problem.", next: "You: “publish”, then pins. Stop all ads if no ad sales by Dec 6.", updated: "Nov 30, 10:00 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 77 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Nov 30, 10:00 pm" },
+  research: { manager: "Lab Manager", doing: "Resting. The Nov 25 post-Christmas check is still current.", why: "Nothing new could be listed before the Christmas cut-off.", next: "Recheck Valentine and January ideas Dec 28 to Jan 2.", updated: "Nov 30, 10:00 pm" },
+  prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
+  art: { manager: "Studio Manager", doing: "Resting. The winter cat is finished.", why: "No new design was picked.", next: "Wait for the Boss's next pick.", updated: "Nov 30, 10:00 pm" },
+  media: { manager: "Bay Manager", doing: "Resting. 10 Pinterest pins are ready for you to post.", why: "Pins are free and the shop needs to be seen.", next: "Next listing after the next design.", updated: "Nov 30, 10:00 pm" },
+  sales: { manager: "Dock Manager", doing: "13 products in Printify, all OK: 5 live, sticker hidden, 7 unpublished drafts. 0 orders through Black Friday and Cyber Monday.", why: "Nothing goes live without your OK.", next: "You: say “publish” by about Dec 8.", updated: "Nov 30, 10:00 pm" },
+  observatory: { manager: "Finance Chief", doing: "Weekly review: 0 orders, $0 profit, $0 spent, $0 to invest. New standing rule: from Dec 1, ads only on the book sweatshirt and hoodie (and the winter cat once live), never on Christmas designs, the tote, candle or sticker. This week: at most about $47, all needing your OK.", why: "With no ads and no pins, the shop isn't being seen.", next: "Stop all ads if no ad sales by Dec 6. Next weekly review Dec 7.", updated: "Nov 30, 10:00 pm" },
+  fixit: { manager: "Division Manager", doing: "Resting. Its one open job waits on your “publish”.", why: "It can't publish without you.", next: "Publish all 7 drafts once you say “publish”.", updated: "Nov 30, 10:00 pm" },
+  vault: { manager: "Vault Manager", doing: "Monday's report: Friday's half-day was too quiet for any stock to pass. The S&P 500 fund rose 1.6%. Costco, Walmart and Disney are overheated.", why: "You asked for daily market facts. The safe stays at $0.", next: "7:45 am Tuesday: the next daily report. Friday Dec 4: the jobs report.", updated: "Nov 30, 10:00 pm" },
 };
 
 // status: active = built and has work in it, empty = built but nothing made yet, planned = not built yet
