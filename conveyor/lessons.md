@@ -2,6 +2,9 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-11-30 (profit-analyst): `profitability.py` (and `conveyor.py` file names) stamp the UTC date, so the 9:17 pm Central run writes tomorrow's date. After running it, set the "read" date in `profitability.md` back to the Central date before handing off.
+- 2026-11-30 (finance-operator): A planned spend line ("ads to Nov 29, about $11") is not spending. Log nothing in the ledger until the owner confirms it, write the cost as "not reported yet (believed $0)", and ask for a one-word "no ads" so the next report can close it.
+
 - 2026-11-30 (analyst): An ad stop date can come due for ads the owner never said were started. Don't send it as a stop check. Ask the Finance Chief to turn it into a "from this date, don't start ads on X" rule, so the to-do never tells the owner to stop something that may not exist.
 - 2026-11-29 (analyst): An owner deadline that runs out the night before a planned Boss run doesn't need its own Boss run. Put the item on the belt that night (as the Nov 24 lesson says), and name in the dispatch the night the Boss will handle it, so one run fixes every expiring date together.
 - 2026-11-28 (analyst): When a newer belt item repeats everything an older one still asks for (the Nov 26 "publish" item covers what's left of the Nov 21 Black Friday push), give the every-3rd-day Problem Solver run the job of closing the older one. Two open items for one wait make the belt look busier than it is.

@@ -1,13 +1,15 @@
 # Profit per product
 
-Real Printify costs, read 2026-11-25. Typical size and color (median). Etsy fees: listing $0.20, 6.5% transaction, 3% + $0.25 payment processing.
+Real Printify costs, read 2026-11-30 (US Central). No price, cost or shipping change since the 2026-11-25 read; the only new rows are the winter cat sweatshirt and hoodie drafts (same blanks, same figures). No sales yet (ledger empty), so no real-profit-after-ads column. Typical size and color (median). Etsy fees: listing $0.20, 6.5% transaction, 3% + $0.25 payment processing.
 
 | Product | Live | Price | Printify cost | Printify US shipping (Standard) | Profit if buyer pays shipping | Profit with free shipping | Profit with Offsite Ads (buyer pays shipping) | Profit with Offsite Ads (free shipping) | Safe ad spend per sale | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Funny Winter Cat Hoodie | draft (not on Etsy) | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
 | Book Lover Hoodie | draft (not on Etsy) | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
 | Dachshund Christmas Hoodie | draft (not on Etsy) | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
 | Funny Christmas Cat Hoodie | draft (not on Etsy) | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
 | Snowed In With A Good Book Hoodie | yes | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
+| Funny Winter Cat Sweatshirt | draft (not on Etsy) | $37.67 | $17.87 | $8.79 (Economy $7.39) | **$14.94** (40%) | $6.98 | $7.97 | $1.33 | $3.49 | ✅ strong |
 | Book Lover Sweatshirt | draft (not on Etsy) | $37.67 | $17.87 | $8.79 (Economy $7.39) | **$14.94** (40%) | $6.98 | $7.97 | $1.33 | $3.49 | ✅ strong |
 | Dachshund Christmas Sweatshirt | draft (not on Etsy) | $37.67 | $17.87 | $8.79 (Economy $7.39) | **$14.94** (40%) | $6.98 | $7.97 | $1.33 | $3.49 | ✅ strong |
 | Snowed In With A Good Book Sweatshirt | yes | $37.67 | $17.87 | $8.79 (Economy $7.39) | **$14.94** (40%) | $6.98 | $7.97 | $1.33 | $3.49 | ✅ strong |
@@ -25,14 +27,6 @@ Real Printify costs, read 2026-11-25. Typical size and color (median). Etsy fees
 **Shipping** is Printify's US Standard first-item rate, the one orders ship with by default. Economy (cheaper, slower) only applies if it is turned on in Printify's store settings; it adds back the difference per sale. Profit figures assume Standard.
 
 Check the Etsy shipping settings: if the shop offers free shipping, use the free-shipping column. Etsy's US free-shipping guarantee usually applies to orders of $35 or more, so check it for the sweatshirts and hoodie too.
-
-## Price changes since the last read (2026-11-23)
-
-Printify now reports a different price for these. Nobody on the team should change prices without the owner, so check the live Etsy listing and tell the Finance Chief:
-
-- Snowed In With A Good Book Scented Soy Candle: $22.58 to $16.93
-- Snowed In With A Good Book Tote Bag: $16.11 to $12.08
-- Snowed In With A Good Book Sticker: $2.98 to $2.23
 
 ## Not in the figures yet (unconfirmed)
 
