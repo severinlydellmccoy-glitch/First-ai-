@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-11-30 (analyst): An ad stop date can come due for ads the owner never said were started. Don't send it as a stop check. Ask the Finance Chief to turn it into a "from this date, don't start ads on X" rule, so the to-do never tells the owner to stop something that may not exist.
 - 2026-11-29 (analyst): An owner deadline that runs out the night before a planned Boss run doesn't need its own Boss run. Put the item on the belt that night (as the Nov 24 lesson says), and name in the dispatch the night the Boss will handle it, so one run fixes every expiring date together.
 - 2026-11-28 (analyst): When a newer belt item repeats everything an older one still asks for (the Nov 26 "publish" item covers what's left of the Nov 21 Black Friday push), give the every-3rd-day Problem Solver run the job of closing the older one. Two open items for one wait make the belt look busier than it is.
 - 2026-11-27 (analyst): A calendar trigger met on paper (event under 2 weeks away, report 2 or more days old) isn't a reason to run on its own. If nothing it finds could be made and listed before the event, and finished drafts are still waiting for the owner, skip it and say why. A night where nobody runs is a valid result.
