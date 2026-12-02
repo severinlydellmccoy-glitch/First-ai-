@@ -5,7 +5,7 @@ For each draft in DRAFTS it copies the template product's blank, print provider,
 prices (so no price is invented), puts the dark-shirts design on dark colors and the light-shirts design on
 light colors (same position and size as the template), and uses our title, 13 tags and description.
 It never publishes and never changes a live product. Publishing is the owner's call:
-after the owner says yes, set "draft": False for that product in fix_listings.py and run fix_listings.py --apply.
+after the owner says "publish", run publish_drafts.py (dry run) and then publish_drafts.py --publish.
 
 It skips a draft that already exists (same blank and design in Printify), so it is safe to run again.
 
