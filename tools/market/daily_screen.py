@@ -153,7 +153,11 @@ def main():
     with open(os.path.join(a.out, f"{day}-screen.json"), "w") as f:
         json.dump({"data_date": day, "checked": len(results), "universe": len(uni), "fmp_requests": CALLS["fmp"],
                    "skipped_not_in_free_plan": skipped, "unchecked_over_budget": unchecked, "errors": errors,
-                   "passes_all": passing, "high_volume_other": watch, "overheated": hot}, f, indent=1)
+                   "passes_all": passing, "high_volume_other": watch, "overheated": hot,
+                   # the 5 busiest checked names even when none reach 1.5x, so a quiet day can still say how close they came
+                   "volume_leaders": [{k: r[k] for k in ("symbol", "vol_ratio", "change_pct", "rsi", "ma_positive")}
+                                      for r in sorted([r for r in results if r["vol_ratio"]], key=lambda r: -r["vol_ratio"])[:5]]},
+                  f, indent=1)
     def row(r):
         return (f"| {r['symbol']} | {r['name']} | ${r['market_cap']/1e9:,.0f}B | ${r['close']:,} | {r['change_pct']:+}% | "
                 f"{r['vol_ratio']}× | {r['rsi_prev']} → {r['rsi']}{' ⚠️' if r['rsi_overheated'] else ''} | "
