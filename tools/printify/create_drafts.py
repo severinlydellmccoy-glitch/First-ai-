@@ -8,13 +8,15 @@ It never publishes and never changes a live product. Publishing is the owner's c
 after the owner says "publish", run publish_drafts.py (dry run) and then publish_drafts.py --publish.
 
 It skips a draft that already exists (same blank and design in Printify), so it is safe to run again.
+With --apply it also adds each new product id to PLAN in fix_listings.py with "draft": True (one line, copy read
+from the listing file), so the daily listing check and publish_drafts.py know it; no hand edit needed.
 
 Usage:  python3 tools/printify/create_drafts.py            # dry run: prints the plan
         python3 tools/printify/create_drafts.py --apply    # creates the drafts in Printify (unpublished)
         python3 tools/printify/create_drafts.py --colors   # dry run: plan for adding colors to a live product
 The Printify key is added by the network proxy.
 """
-import base64, os, sys
+import base64, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fix_listings import PLAN, SHOP, ROOT, call, is_light, hoodie_copy, listing
 
@@ -26,22 +28,46 @@ DRAFTS = {
                                             "copy": hoodie_copy},  # template = book hoodie
     # Dachshund (Boss, 2026-11-21 decisions): copied from the live book sweatshirt and book hoodie.
     "dachshund-extra-long-cheer-sweatshirt": {"design": "dachshund-extra-long-cheer", "template": "6afe7383e2d8ea21e80fa55f",
-                                              "copy": lambda: listing("media/final/dachshund-extra-long-cheer-listing.md")},
+                                              "listing": "media/final/dachshund-extra-long-cheer-listing.md"},
     "dachshund-extra-long-cheer-hoodie": {"design": "dachshund-extra-long-cheer", "template": "6afe7383e4ef99a85e0e3703",
-                                          "copy": lambda: listing("media/final/dachshund-extra-long-cheer-hoodie-listing.md")},
+                                          "listing": "media/final/dachshund-extra-long-cheer-hoodie-listing.md"},
     # Book design 2 (Boss, 2026-11-22 decisions): copied from the live book sweatshirt and book hoodie.
     "book-lover-blanket-cocoa-chapter-sweatshirt": {"design": "book-lover-blanket-cocoa-chapter", "template": "6afe7383e2d8ea21e80fa55f",
-                                                    "copy": lambda: listing("media/final/book-lover-blanket-cocoa-chapter-listing.md")},
+                                                    "listing": "media/final/book-lover-blanket-cocoa-chapter-listing.md"},
     "book-lover-blanket-cocoa-chapter-hoodie": {"design": "book-lover-blanket-cocoa-chapter", "template": "6afe7383e4ef99a85e0e3703",
-                                                "copy": lambda: listing("media/final/book-lover-blanket-cocoa-chapter-hoodie-listing.md")},
+                                                "listing": "media/final/book-lover-blanket-cocoa-chapter-hoodie-listing.md"},
     # Winter cat "filed a complaint about the snow" (Boss, 2026-11-24 decisions): copied from the live book sweatshirt and book hoodie.
     "winter-cat-snow-complaint-sweatshirt": {"design": "winter-cat-snow-complaint", "template": "6afe7383e2d8ea21e80fa55f",
-                                             "copy": lambda: listing("media/final/winter-cat-snow-complaint-listing.md")},
+                                             "listing": "media/final/winter-cat-snow-complaint-listing.md"},
     "winter-cat-snow-complaint-hoodie": {"design": "winter-cat-snow-complaint", "template": "6afe7383e4ef99a85e0e3703",
-                                         "copy": lambda: listing("media/final/winter-cat-snow-complaint-hoodie-listing.md")},
+                                         "listing": "media/final/winter-cat-snow-complaint-hoodie-listing.md"},
 }
 # Colors to add to a live product (owner approval needed; this file only prints the plan).
 ADD_COLORS = {"6afe724a0ef5a611d100eb27": {"from": "6afe7383e2d8ea21e80fa55f", "design": "holiday-cat-ornament-remover"}}
+
+
+FIX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix_listings.py")
+MARKER = "    # create_drafts.py --apply adds each new draft above this line"
+
+
+def plan_line(pid, key, cfg, title=None, tags=None, desc=None, today=None):
+    """The PLAN line for a new draft: on one line (publish_drafts.py flips its "draft" flag), copy from its listing file."""
+    day = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date().isoformat()  # US Central (standard time)
+    entry = f'{{"design": {json.dumps(cfg["design"])}, "draft": True, '
+    entry += f'"listing": {json.dumps(cfg["listing"])}}}' if "listing" in cfg else \
+             f'"title": {json.dumps(title)}, "tags": {json.dumps(tags)}, "desc": {json.dumps(desc)}}}'
+    return f"    # {key}, created unpublished by create_drafts.py on {day}. publish_drafts.py sets \"draft\": False once the owner says \"publish\".\n" \
+           f'    "{pid}": {entry},\n'
+
+
+def add_to_plan(pid, key, cfg, title=None, tags=None, desc=None, path=FIX_FILE, today=None):
+    """Add a new draft to PLAN in fix_listings.py (above the marker line), so the listing check and publish_drafts.py know it.
+    Does nothing if the id is already there. Returns True if it added the line."""
+    src = open(path).read()
+    if re.search(r'\n\s*"' + re.escape(pid) + r'": \{', src): print(f"  {pid} is already in fix_listings.py's PLAN"); return False
+    if MARKER not in src: raise SystemExit(f"fix_listings.py has no marker line; add {pid} to PLAN by hand with \"draft\": True")
+    open(path, "w").write(src.replace(MARKER, plan_line(pid, key, cfg, title, tags, desc, today) + MARKER, 1))
+    print(f"  added to fix_listings.py's PLAN as a draft (\"draft\": True)"); return True
 
 
 def colours(p):
@@ -77,8 +103,12 @@ def make_drafts():
         t = next(p for p in existing if p["id"] == cfg["template"])
         dup = [p for p in existing if p["blueprint_id"] == t["blueprint_id"] and any(n.startswith(cfg["design"]) for n in front_names(p))]
         if dup:
-            print(f"{key}: already in Printify as {dup[0]['id']} ({'published' if (dup[0].get('external') or {}).get('id') else 'unpublished'}), skipped"); continue
-        title, tags, desc = cfg["copy"]()
+            print(f"{key}: already in Printify as {dup[0]['id']} ({'published' if (dup[0].get('external') or {}).get('id') else 'unpublished'}), skipped")
+            if dup[0]["id"] not in PLAN:
+                if APPLY: add_to_plan(dup[0]["id"], key, cfg, *(cfg["copy"]() if "copy" in cfg else listing(cfg["listing"])))
+                else: print(f"  not in fix_listings.py's PLAN yet; --apply would add it as a draft")
+            continue
+        title, tags, desc = cfg["copy"]() if "copy" in cfg else listing(cfg["listing"])
         col = colours(t)
         en = [v for v in t["variants"] if v["is_enabled"]]
         light = [v["id"] for v in en if is_light(col[v["id"]].get("colors"))]
@@ -97,7 +127,8 @@ def make_drafts():
         print("  prices copied:", sorted({f"${v['price']/100:.2f}" for v in en}), f"| {len(en)} sizes/colors")
         if APPLY:
             r = call("POST", f"/shops/{SHOP}/products.json", body)
-            print(f"  CREATED unpublished: {r['id']}. Add it to PLAN in fix_listings.py with \"draft\": True.")
+            print(f"  CREATED unpublished: {r['id']}")
+            add_to_plan(r["id"], key, cfg, title, tags, desc)
 
 
 def colour_plan():

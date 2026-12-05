@@ -75,6 +75,7 @@ PLAN = {
     # Winter cat snow complaint sweatshirt and hoodie, created unpublished by create_drafts.py on 2026-11-26 UTC (Nov 25 Central; copied from the book sweatshirt/hoodie).
     "6b07a597d144ea48ec082b06": {"design": "winter-cat-snow-complaint", "draft": True, "title": SNOW[0], "tags": SNOW[1], "desc": SNOW[2]},
     "6b07a59ab4135d2dee0d864d": {"design": "winter-cat-snow-complaint", "draft": True, "title": SNOW_HOODIE[0], "tags": SNOW_HOODIE[1], "desc": SNOW_HOODIE[2]},
+    # create_drafts.py --apply adds each new draft above this line (one line, "draft": True, copy read from its "listing" file). Keep this line.
     "6afe724a0ef5a611d100eb27": {"design": "holiday-cat-ornament-remover", "title": CAT[0], "tags": CAT[1], "desc": CAT[2]},
     "6afe7383e2d8ea21e80fa55f": {"design": "book-lover-snowed-in", "title": BOOK[0], "tags": BOOK[1], "desc": BOOK[2]},
     "6afe7383e4ef99a85e0e3703": {"design": "book-lover-snowed-in",
@@ -98,6 +99,11 @@ PLAN = {
                  "winter sticker", "librarian gift", "gift for reader", "bookworm sticker", "teacher gift", "cozy sticker"],
         "desc": "Snowed in with a good book: our original cocoa-and-books illustration as a kiss-cut sticker.\n\n• Original design by our shop, printed on demand"},
 }
+
+# Entries with a "listing" file (added by create_drafts.py) read their title, tags and description from it.
+for _cfg in PLAN.values():
+    if "listing" in _cfg and "title" not in _cfg:
+        _cfg["title"], _cfg["tags"], _cfg["desc"] = listing(_cfg["listing"])
 
 def main():
     uploaded = {}
