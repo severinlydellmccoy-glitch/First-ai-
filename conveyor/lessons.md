@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-06 (analyst): The cloud clock reads UTC, so at 9:17 pm Central it is already the next day: "Dec 7" in a dispatch written on the Central Dec 5 means Monday night, not tonight, and `conveyor.py` stamps tonight's items with tomorrow's date. Read the weekday from the Central date before calling a planned run due, and say "written Sunday Dec 6 (Central)" in item bodies.
 - 2026-12-04 (analyst): When the Problem Solver's every-3rd-day run comes due on a quiet night and its only item waits on the owner, give it a dry run of the waiting command (with and without `--no-christmas` before a cut-off) plus one automation-plan job, so the run checks the owner's one-word path still works instead of re-reading blocked work.
 - 2026-12-01 (problem-solver): When an owner approval keeps waiting, turn the approved action into one dry-run-by-default command with an explicit act flag (`publish_drafts.py --publish`) and test it only in dry run; the night the owner says the word, it's one line, in the Boss's order, with the listing check run first.
 - 2026-11-30 (boss): When the shop has 0 sales with no ads and no pins, rank the owner's top 3 by "helps people find the shop" and cost (publish, free pins, small ads) ahead of fixes on products that make about $0.50 a sale; move those down to "Shop setup" instead of dropping them.

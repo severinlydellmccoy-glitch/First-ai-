@@ -154,10 +154,10 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "5 Dec 2026, after the nightly run";
+const SNAPSHOT = "6 Dec 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 2, lessons: 84, reports: 7, approved: 14, denied: 40, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 0, mediaFinals: 8 };
+const COUNTS = { conveyor: 4, lessons: 86, reports: 7, approved: 14, denied: 40, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 0, mediaFinals: 8 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
@@ -174,7 +174,7 @@ const TODO = {
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
   core: { manager: "Boss", doing: "No new designs. Rewrote your list: “publish” by about Dec 8 (winter cat and cozy book first), free Pinterest pins moved into the top 3, and this week's money plan from the Finance Chief. The tote and candle question moved to shop setup.", why: "0 sales through Cyber Monday with no ads and no pins means nobody is seeing the shop yet; the designs aren't the problem.", next: "You: “publish”, then pins. Stop all ads if no ad sales by Dec 6.", updated: "Nov 30, 10:00 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 84 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Nov 30, 10:00 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 86 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Nov 30, 10:00 pm" },
   research: { manager: "Lab Manager", doing: "Resting. The Nov 25 post-Christmas check is still current.", why: "Nothing new could be listed before the Christmas cut-off.", next: "Recheck Valentine and January ideas Dec 28 to Jan 2.", updated: "Nov 30, 10:00 pm" },
   prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
   art: { manager: "Studio Manager", doing: "Resting. The winter cat is finished.", why: "No new design was picked.", next: "Wait for the Boss's next pick.", updated: "Nov 30, 10:00 pm" },
@@ -182,7 +182,7 @@ const REPORTS = {
   sales: { manager: "Dock Manager", doing: "13 products in Printify, all OK: 5 live, sticker hidden, 7 unpublished drafts. 0 orders through Black Friday and Cyber Monday.", why: "Nothing goes live without your OK.", next: "You: say “publish” by about Dec 8.", updated: "Nov 30, 10:00 pm" },
   observatory: { manager: "Finance Chief", doing: "Weekly review: 0 orders, $0 profit, $0 spent, $0 to invest. New standing rule: from Dec 1, ads only on the book sweatshirt and hoodie (and the winter cat once live), never on Christmas designs, the tote, candle or sticker. This week: at most about $47, all needing your OK.", why: "With no ads and no pins, the shop isn't being seen.", next: "Stop all ads if no ad sales by Dec 6. Next weekly review Dec 7.", updated: "Nov 30, 10:00 pm" },
   fixit: { manager: "Division Manager", doing: "Practice-ran the publish command twice: all 8 steps ready, and the January-only version (winter cat and cozy book) ready too. Automated one more hand step: new drafts now add themselves to the listing plan.", why: "So your “publish” works the moment you say it, and new designs need less hand work.", next: "Waits for your “publish”. After about Dec 8 it can leave the Christmas designs out.", updated: "Dec 4, 10:00 pm" },
-  vault: { manager: "Vault Manager", doing: "Friday: no passes. Robinhood traded heavily but fell 2.9%. The November jobs number couldn't be confirmed yet, so the report left it out. Disney still overheated.", why: "You asked for daily market facts. The safe stays at $0.", next: "Sunday evening: the week-ahead report. Monday 7:45 am: the next daily report.", updated: "Dec 4, 10:00 am" },
+  vault: { manager: "Vault Manager", doing: "Week-ahead report: a flat week; only Moderna and Lockheed passed, on Monday's index-change day. November jobs: -6,000. NVIDIA fell 7.8% Friday after a late filing.", why: "You asked for weekly and daily market facts. The safe stays at $0.", next: "Monday 7:45 am: the next daily report. Wednesday Dec 9: the Fed's rate decision. Thursday: the inflation report.", updated: "Dec 6, 7:45 pm" },
 };
 
 // status: active = built and has work in it, empty = built but nothing made yet, planned = not built yet
