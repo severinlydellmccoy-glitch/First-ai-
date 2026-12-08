@@ -37,7 +37,8 @@ How close the business is to running itself. Update this whenever something gets
 - [ ] **Stock data for the big names FMP's free plan leaves out** (GOOG, AVGO, LLY and about 185 more). No other price source is reachable from this cloud yet; it needs the owner to pick one (free or paid) and allow its web address in the cloud's network settings.
 - [ ] **Printify shipping prices:** Printify's old shipping lookup now answers empty, so the profit sheet falls back to the newer one, which shows higher sweatshirt shipping ($8.79 vs $7.39). The Profit Analyst should confirm which is right.
 
-- [ ] **Add new drafts to `publish_drafts.py`'s order:** new drafts now join `PLAN` by themselves, but `publish_drafts.py` still has a hand-written list of what to publish and in what order. Next: let it pick up every `"draft": True` product not yet in its list, after the Boss's named order.
+- [x] **Add new drafts to `publish_drafts.py`'s order (Dec 7):** `publish_drafts.py` now also picks up every `"draft": True` product in `fix_listings.py`'s `PLAN` that isn't in the Boss's named list. Non-Christmas ones go right after the winter cat and Blanket Cocoa items; Christmas ones go after the named Christmas drafts and are left out by `--no-christmas`. "Christmas" comes from a `"christmas": True/False` key in the PLAN line if present, otherwise from Christmas words in the design name or title. So create_drafts.py → PLAN → "publish" now needs no hand edit at all. Tested in dry run (both ready, order unchanged) and with made-up drafts in memory only; no product touched.
+- [ ] **Christmas flag for new drafts:** `create_drafts.py` could write `"christmas": True/False` into each new PLAN line (from the Boss's decision) instead of relying on the word guess.
 - [ ] **Holiday list for 2028:** add the 2028 NYSE holidays to `tools/market/market_calendar.py` by December 2027 (the script warns when the list runs out).
 
 ## Needs a decision from the owner
