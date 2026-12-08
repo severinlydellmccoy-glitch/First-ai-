@@ -9,6 +9,10 @@ Order (decisions/2026-11-30-decisions.md, owner-todo item 1):
   2. Blanket Cocoa book sweatshirt, then hoodie             (sell into January)
   3. Christmas cat hoodie, dachshund sweatshirt and hoodie  (Christmas only, until about Dec 8)
   4. black and navy colors on the live Christmas cat sweatshirt (dark-shirts design, prices copied from the book sweatshirt)
+  5. any other "draft": True product in fix_listings.py's PLAN (for example a new one added by create_drafts.py),
+     in PLAN order: non-Christmas ones with step 1 and 2's group, Christmas ones after step 3.
+     A draft counts as Christmas if its PLAN entry says "christmas": True, or if its design name or title has a
+     Christmas word (christmas, xmas, holiday, santa, ornament, reindeer, gingerbread). "christmas": False overrides the guess.
 
 Safety: a product is skipped if the listing check (check_listings.py) finds anything wrong with it, if it is
 stuck publishing, or if it is already on Etsy. Prices of existing products are never changed. Nothing is deleted.
@@ -39,7 +43,25 @@ ORDER = [  # (product id, short name, Christmas-only?)
     ("6b03b10b27b0f205c40d07ab", "dachshund hoodie", True),
 ]
 CAT_SWEATSHIRT, PRICE_FROM, NEW_COLORS = "6afe724a0ef5a611d100eb27", "6afe7383e2d8ea21e80fa55f", ("Black", "Navy")
+XMAS_WORDS = ("christmas", "xmas", "holiday", "santa", "ornament", "reindeer", "gingerbread")
 PUBLISH_BODY = {"title": True, "description": True, "images": True, "variants": True, "tags": True, "keyFeatures": True, "shipping_template": True}
+
+
+def is_christmas(cfg):
+    """The PLAN entry's own "christmas" flag wins; otherwise guess from the design name and title."""
+    if "christmas" in cfg: return bool(cfg["christmas"])
+    text = (cfg.get("design", "") + " " + cfg.get("title", "")).lower()
+    return any(w in text for w in XMAS_WORDS)
+
+
+def full_order():
+    """The Boss's named ORDER, plus every other "draft": True product in PLAN (non-Christmas with the first group,
+    Christmas after the named Christmas ones), so a new draft from create_drafts.py needs no edit here."""
+    named = {pid for pid, _, _ in ORDER}
+    extra = [(pid, "new draft: " + (cfg.get("title") or cfg.get("design", pid))[:45], is_christmas(cfg))
+             for pid, cfg in PLAN.items() if cfg.get("draft") and pid not in named]
+    first = [o for o in ORDER if not o[2]] + [o for o in extra if not o[2]]
+    return first + [o for o in ORDER if o[2]] + [o for o in extra if o[2]]
 
 
 def mark_published(pid):
@@ -105,7 +127,10 @@ def main():
     print(("PUBLISHING (the owner said \"publish\")" if PUBLISH else "DRY RUN: nothing is changed. Add --publish only after the owner writes \"publish\".")
           + (" | Christmas items left out (--no-christmas)" if NO_XMAS else ""))
     results = []
-    for pid, name, xmas in ORDER:
+    order = full_order()
+    found = [n for pid, n, _ in order if pid not in {o[0] for o in ORDER}]
+    if found: print(f"Found {len(found)} draft(s) in fix_listings.py beyond the Boss's named list: " + "; ".join(found))
+    for pid, name, xmas in order:
         if xmas and NO_XMAS: continue
         results.append((name, do_draft(pid, name)))
     if not NO_XMAS: results.append(("black and navy cat", do_cat_colors()))
