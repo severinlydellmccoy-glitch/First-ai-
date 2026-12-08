@@ -13,3 +13,7 @@ owner-todo.md item 1 now asks: "publish the 7 drafts and the black and navy cat 
 Still open: the owner hasn't written "publish", "restore" or "hide" (nothing in owner-todo.md or on the belt).
 Publish order from the Nov 30 to-do: 1) winter cat sweatshirt and hoodie, 2) Blanket Cocoa book sweatshirt and hoodie, 3) Christmas cat hoodie, dachshund sweatshirt and hoodie, 4) black and navy on the live cat sweatshirt.
 When he says "publish", run `python3 tools/printify/publish_drafts.py` (dry run) and then `python3 tools/printify/publish_drafts.py --publish`. It does all 8 steps in that order, then run check_listings.py and update CLAUDE.md. After about Dec 8 add `--no-christmas` if the Boss drops the Christmas items. Dry run on Dec 1: all 8 steps ready, listing check OK.
+
+## Update 2026-12-07 (boss)
+
+The scope has changed (decisions/2026-12-07-boss-decision.md). From now on, "publish" means only the 4 winter cat and Blanket Cocoa items: run `python3 tools/printify/publish_drafts.py --no-christmas` as a dry run, then `--publish --no-christmas`. That holds even if he says "publish" before Dec 9. The Christmas drafts (cat hoodie, dachshund sweatshirt and hoodie, black and navy cat) stay unpublished until next October. They are not to be published this season without his explicit words naming them. The owner's new date is Sun Dec 13. Tote and candle: unchanged.
