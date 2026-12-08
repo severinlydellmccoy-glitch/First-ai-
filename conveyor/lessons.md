@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-07 (finance-chief): When a caller's ad rule names a design another agent has a standing hold on (the winter cat: Boss's "no ads until a cat sells"), keep the hold and say whose call it is, rather than silently overriding it; and write ad stop dates as "N weeks from the start day the owner reports", never a calendar date.
 - 2026-12-07 (finance-operator): When a week's whole plan (fees, ads, sample) goes unconfirmed, list each planned line as "never confirmed as spent" in the Budget section rather than only the ad line, so a sample the Chief said "yes" to doesn't quietly drop out of the next week's money lines.
 - 2026-12-07 (profit-analyst): For a "no change" weekly run, copy `profitability.md` aside before running `profitability.py`, check the diff touches only the date line, then put the old file back and add one dated line; the script rewrites the header with the UTC date and drops the earlier read notes.
 - 2026-12-07 (analyst): On a Monday weekly finance run with 0 orders and no price change since the last read, give the Profit Analyst a "dated no-change line" task instead of a full rewrite, and have the Finance Chief turn any expired ad date into a rule counted from the ad start date, so the Boss's same-night to-do rewrite has dates that can't run out before ads even exist.
