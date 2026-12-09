@@ -33,7 +33,7 @@ Dates: publish by **Dec 13**. Ads stop **2 weeks after the day you start them** 
 
 ## Shop setup
 
-- [ ] **On or after Dec 26, tell Claude: "hide the Christmas cat."** The live Christmas cat sweatshirt gets hidden, not deleted, and comes back next October.
+- [ ] **On or after Dec 26, tell Claude: "hide the Christmas cat."** The live Christmas cat sweatshirt gets hidden, not deleted, and comes back next October. (Ready as one command since Dec 8; nothing happens until you say it.)
 - [ ] **Fix the tote and candle prices.** Printify lowered them, so each sale makes only about $0.50. Tell Claude **"restore the tote and candle prices"** (recommended) or **"hide the tote and candle"**.
 - [ ] Finish Etsy payments and billing (`sales/setup-checklist.md`, step 2).
 - [ ] Check Etsy's help pages: does every listing need a real, unedited photo?

@@ -91,6 +91,8 @@ def do_draft(pid, name):
 
 
 def do_cat_colors():
+    if PLAN.get(CAT_SWEATSHIRT, {}).get("hide"):
+        print(f"\nblack and navy on the cat sweatshirt  ({CAT_SWEATSHIRT})\n  SKIP: it is hidden after Christmas (hide_listing.py); not republishing it"); return "done"
     p, src = call("GET", f"/shops/{SHOP}/products/{CAT_SWEATSHIRT}.json"), call("GET", f"/shops/{SHOP}/products/{PRICE_FROM}.json")
     print(f"\nblack and navy on the live cat sweatshirt  ({CAT_SWEATSHIRT})\n  {p['title'][:80]}")
     if p["blueprint_id"] != src["blueprint_id"] or p["print_provider_id"] != src["print_provider_id"]:
