@@ -10,6 +10,9 @@ after the owner says "publish", run publish_drafts.py (dry run) and then publish
 It skips a draft that already exists (same blank and design in Printify), so it is safe to run again.
 With --apply it also adds each new product id to PLAN in fix_listings.py with "draft": True (one line, copy read
 from the listing file), so the daily listing check and publish_drafts.py know it; no hand edit needed.
+Each PLAN line also gets "christmas": True/False, taken from the draft's "christmas" key below (set it from the
+Boss's decision). If a draft has no key, the Christmas-word guess from publish_drafts.py is written instead and
+the run says so, so publish_drafts.py --no-christmas never has to guess from words.
 
 Usage:  python3 tools/printify/create_drafts.py            # dry run: prints the plan
         python3 tools/printify/create_drafts.py --apply    # creates the drafts in Printify (unpublished)
@@ -19,28 +22,30 @@ The Printify key is added by the network proxy.
 import base64, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fix_listings import PLAN, SHOP, ROOT, call, is_light, hoodie_copy, listing
+from publish_drafts import is_christmas
 
 APPLY = "--apply" in sys.argv
 
 # name -> what to copy. "template": live product whose blank, colors and prices we copy.
+# "christmas": True if the Boss's decision calls it a Christmas-only design (left out by publish_drafts.py --no-christmas).
 DRAFTS = {
     "holiday-cat-ornament-remover-hoodie": {"design": "holiday-cat-ornament-remover", "template": "6afe7383e4ef99a85e0e3703",
-                                            "copy": hoodie_copy},  # template = book hoodie
+                                            "copy": hoodie_copy, "christmas": True},  # template = book hoodie
     # Dachshund (Boss, 2026-11-21 decisions): copied from the live book sweatshirt and book hoodie.
     "dachshund-extra-long-cheer-sweatshirt": {"design": "dachshund-extra-long-cheer", "template": "6afe7383e2d8ea21e80fa55f",
-                                              "listing": "media/final/dachshund-extra-long-cheer-listing.md"},
+                                              "listing": "media/final/dachshund-extra-long-cheer-listing.md", "christmas": True},
     "dachshund-extra-long-cheer-hoodie": {"design": "dachshund-extra-long-cheer", "template": "6afe7383e4ef99a85e0e3703",
-                                          "listing": "media/final/dachshund-extra-long-cheer-hoodie-listing.md"},
+                                          "listing": "media/final/dachshund-extra-long-cheer-hoodie-listing.md", "christmas": True},
     # Book design 2 (Boss, 2026-11-22 decisions): copied from the live book sweatshirt and book hoodie.
     "book-lover-blanket-cocoa-chapter-sweatshirt": {"design": "book-lover-blanket-cocoa-chapter", "template": "6afe7383e2d8ea21e80fa55f",
-                                                    "listing": "media/final/book-lover-blanket-cocoa-chapter-listing.md"},
+                                                    "listing": "media/final/book-lover-blanket-cocoa-chapter-listing.md", "christmas": False},
     "book-lover-blanket-cocoa-chapter-hoodie": {"design": "book-lover-blanket-cocoa-chapter", "template": "6afe7383e4ef99a85e0e3703",
-                                                "listing": "media/final/book-lover-blanket-cocoa-chapter-hoodie-listing.md"},
+                                                "listing": "media/final/book-lover-blanket-cocoa-chapter-hoodie-listing.md", "christmas": False},
     # Winter cat "filed a complaint about the snow" (Boss, 2026-11-24 decisions): copied from the live book sweatshirt and book hoodie.
     "winter-cat-snow-complaint-sweatshirt": {"design": "winter-cat-snow-complaint", "template": "6afe7383e2d8ea21e80fa55f",
-                                             "listing": "media/final/winter-cat-snow-complaint-listing.md"},
+                                             "listing": "media/final/winter-cat-snow-complaint-listing.md", "christmas": False},
     "winter-cat-snow-complaint-hoodie": {"design": "winter-cat-snow-complaint", "template": "6afe7383e4ef99a85e0e3703",
-                                         "listing": "media/final/winter-cat-snow-complaint-hoodie-listing.md"},
+                                         "listing": "media/final/winter-cat-snow-complaint-hoodie-listing.md", "christmas": False},
 }
 # Colors to add to a live product (owner approval needed; this file only prints the plan).
 ADD_COLORS = {"6afe724a0ef5a611d100eb27": {"from": "6afe7383e2d8ea21e80fa55f", "design": "holiday-cat-ornament-remover"}}
@@ -50,10 +55,16 @@ FIX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix_listing
 MARKER = "    # create_drafts.py --apply adds each new draft above this line"
 
 
+def christmas_flag(cfg, title=None):
+    """The draft's own "christmas" key (from the Boss's decision); without one, the word guess publish_drafts.py would make."""
+    if "christmas" in cfg: return bool(cfg["christmas"]), "set in DRAFTS"
+    return is_christmas({"design": cfg.get("design", ""), "title": title or ""}), "GUESSED from the words; add \"christmas\" to DRAFTS to be sure"
+
+
 def plan_line(pid, key, cfg, title=None, tags=None, desc=None, today=None):
     """The PLAN line for a new draft: on one line (publish_drafts.py flips its "draft" flag), copy from its listing file."""
     day = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date().isoformat()  # US Central (standard time)
-    entry = f'{{"design": {json.dumps(cfg["design"])}, "draft": True, '
+    entry = f'{{"design": {json.dumps(cfg["design"])}, "draft": True, "christmas": {christmas_flag(cfg, title)[0]}, '
     entry += f'"listing": {json.dumps(cfg["listing"])}}}' if "listing" in cfg else \
              f'"title": {json.dumps(title)}, "tags": {json.dumps(tags)}, "desc": {json.dumps(desc)}}}'
     return f"    # {key}, created unpublished by create_drafts.py on {day}. publish_drafts.py sets \"draft\": False once the owner says \"publish\".\n" \
@@ -67,7 +78,8 @@ def add_to_plan(pid, key, cfg, title=None, tags=None, desc=None, path=FIX_FILE, 
     if re.search(r'\n\s*"' + re.escape(pid) + r'": \{', src): print(f"  {pid} is already in fix_listings.py's PLAN"); return False
     if MARKER not in src: raise SystemExit(f"fix_listings.py has no marker line; add {pid} to PLAN by hand with \"draft\": True")
     open(path, "w").write(src.replace(MARKER, plan_line(pid, key, cfg, title, tags, desc, today) + MARKER, 1))
-    print(f"  added to fix_listings.py's PLAN as a draft (\"draft\": True)"); return True
+    xmas, why = christmas_flag(cfg, title)
+    print(f"  added to fix_listings.py's PLAN as a draft (\"draft\": True, \"christmas\": {xmas}, {why})"); return True
 
 
 def colours(p):
@@ -125,6 +137,7 @@ def make_drafts():
         print(f"  title ({len(title)} chars): {title}\n  tags ({len(tags)}): {', '.join(tags)}")
         print("  dark file on:", sorted({col[i]['title'] for i in dark}), "| light file on:", sorted({col[i]['title'] for i in light}))
         print("  prices copied:", sorted({f"${v['price']/100:.2f}" for v in en}), f"| {len(en)} sizes/colors")
+        print("  christmas: %s (%s)" % christmas_flag(cfg, title))
         if APPLY:
             r = call("POST", f"/shops/{SHOP}/products.json", body)
             print(f"  CREATED unpublished: {r['id']}")
