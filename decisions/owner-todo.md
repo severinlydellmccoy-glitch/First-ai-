@@ -1,39 +1,40 @@
 # Owner to-do list
 
-Last updated: 2026-12-07 by the Boss (today's changes: `decisions/2026-12-07-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-07-finance-decisions.md`).
+Last updated: 2026-12-14 by the Boss (today's changes: `decisions/2026-12-14-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-14-finance-decisions.md`).
 
 Tick a box by changing `[ ]` to `[x]`, or tell Claude "done". Nothing goes live and no price changes until you say so. For listings, write the word **"publish"**.
 
-**Why these three:** still 0 sales, with no ads and no pins. Almost nobody has seen the shop yet, which doesn't mean the designs are bad. The Christmas rush is over (the last order date was about Dec 8), so everything below is for the winter designs, which keep selling through January.
+**Why these three:** still 0 sales, with no ads and no pins. Almost nobody has seen the shop yet, which doesn't mean the designs are bad. Everything below is for the winter designs, which keep selling through January.
 
 ## Do next
 
-1. **By Sunday Dec 13, tell Claude: "publish".** That puts up 4 winter listings: the winter cat sweatshirt and hoodie, and the Blanket Cocoa book sweatshirt and hoodie. About $0.80 in fees. The Christmas drafts now wait until next year. To look first: Printify > My products.
+1. **By Sunday Dec 20, tell Claude: "publish".** That puts up 4 winter listings: the winter cat sweatshirt and hoodie, and the Blanket Cocoa book sweatshirt and hoodie. About $0.80 in fees. Winter designs sell through January, so the sooner they go up, the longer they're in Etsy search. To look first: Printify > My products.
 2. **Post the Pinterest pins, 1 or 2 a day.** They're free, ready to post, and come with steps, in `media/final/pinterest/`. Start with the book pins.
 3. **Check two Etsy settings, then start small ads, and tell Claude the day you start.**
    - Shop Manager > Settings > Delivery settings: the buyer pays shipping on the tote and candle.
    - Shop Manager > Settings > Offsite Ads: opt out.
    - Then Shop Manager > Marketing > Etsy Ads: $3 a day, **on the book sweatshirt and hoodie only**.
 
-Dates: publish by **Dec 13**. Ads stop **2 weeks after the day you start them** if they bring no sale. Hide the Christmas cat **on or after Dec 26**.
+Dates: publish by **Sun Dec 20**. Ads stop **2 weeks after the day you start them** if they bring no sale. Hide the Christmas cat **on or after Dec 26**.
 
 ## Money ($25 to $50 a week, you approve every purchase)
 
-- [ ] **Week of Dec 7 to 13 (at most about $22).** Recommendation: yes, in this order.
-  1. "Publish" the 4 winter cat and Blanket Cocoa items (about $0.80) and post the pins ($0).
-  2. Etsy Ads at $3 a day, **only on the book sweatshirt and hoodie**, after the two settings (at most about $21 this week).
-  3. Book sample sweatshirt (about $27): wait for now.
+- [ ] **Week of Dec 14 to 20 (at most about $22).** Recommendation: yes, in this order.
+  1. "Publish" the 4 winter cat and Blanket Cocoa items (about $0.80).
+  2. Post the pins ($0), book pins first.
+  3. Etsy Ads at $3 a day, **only on the book sweatshirt and hoodie**, after the two settings (at most about $21 this week).
+  - Book sample sweatshirt (about $27): wait for now.
 - [ ] **Ad rule (no end date):**
   - At most $3 a day in total.
   - Only on the book sweatshirts and hoodies. The winter cat can join once a cat design sells, or once the book ads make a sale.
   - Never on Christmas designs, the tote, the candle or the sticker.
   - Stop if there's no ad sale within 2 weeks of the day you start.
-  - Lower or stop ads if they cost more than $3.29 per sweatshirt sale or $4.76 per hoodie sale.
+  - Lower or stop ads if they cost more than $3.29 per sweatshirt sale or $4.76 per hoodie sale (until Jan 17; then $3.49 / $4.96).
 - [ ] Every week, tell Claude your Etsy **views, favorites, sales, fees and ad spend** (Shop Manager > Stats, then Finances). If you haven't run ads, just say "no ads".
 
 ## Shop setup
 
-- [ ] **On or after Dec 26, tell Claude: "hide the Christmas cat."** The live Christmas cat sweatshirt gets hidden, not deleted, and comes back next October. (Ready as one command since Dec 8; nothing happens until you say it.)
+- [ ] **On or after Dec 26, tell Claude: "hide the Christmas cat."** The live Christmas cat sweatshirt gets hidden, not deleted, and comes back next October. (Ready as one command; nothing happens until you say it.)
 - [ ] **Fix the tote and candle prices.** Printify lowered them, so each sale makes only about $0.50. Tell Claude **"restore the tote and candle prices"** (recommended) or **"hide the tote and candle"**.
 - [ ] Finish Etsy payments and billing (`sales/setup-checklist.md`, step 2).
 - [ ] Check Etsy's help pages: does every listing need a real, unedited photo?
@@ -53,7 +54,7 @@ Dates: publish by **Dec 13**. Ads stop **2 weeks after the day you start them** 
 - [x] Cat hoodie draft, 10 Pinterest pins, white cat mockup (Nov 20 to 21).
 - [x] Dachshund, second book design and winter cat: designs, copy and drafts (Nov 21 to 25). Our printer identified: Printify Choice (Nov 24).
 - [x] Tote and candle price drop traced. Cyber Week check: no Etsy fee change (Nov 25 to 26).
-- [x] Weekly money checks (Nov 30 and Dec 7): 0 orders, $0 spent. Christmas season closed out: the Christmas drafts wait for next year (Dec 7).
+- [x] Weekly money checks (Nov 30, Dec 7 and Dec 14): 0 orders, $0 spent. Christmas season closed out: the Christmas drafts wait for next year (Dec 7). The "publish" command rechecked and still ready (Dec 14).
 
 ## Not now
 
