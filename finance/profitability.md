@@ -4,6 +4,8 @@ Real Printify costs, read 2026-11-30 (US Central). No price, cost or shipping ch
 
 **2026-12-07 (US Central), weekly re-read: no change.** `profitability.py` re-read Printify costs, prices and US Standard shipping; every row matches the 2026-11-30 table. Still 0 orders and no ad spend, so no real-profit-after-ads column.
 
+**2026-12-14 (US Central), weekly re-read: no change.** `profitability.py` re-read Printify costs, prices and US Standard shipping (API, read only); every row matches the 2026-11-30 table (sweatshirts $37.67, hoodies $45.02, tote $12.08, candle $16.93). Still 0 orders and no ad spend, so no real-profit-after-ads column.
+
 | Product | Live | Price | Printify cost | Printify US shipping (Standard) | Profit if buyer pays shipping | Profit with free shipping | Profit with Offsite Ads (buyer pays shipping) | Profit with Offsite Ads (free shipping) | Safe ad spend per sale | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Funny Winter Cat Hoodie | draft (not on Etsy) | $45.02 | $21.58 | $8.79 (Economy $7.39) | **$17.88** (40%) | $9.92 | $9.81 | $3.17 | $4.96 | ✅ strong |
