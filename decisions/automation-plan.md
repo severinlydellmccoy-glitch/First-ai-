@@ -33,7 +33,8 @@ How close the business is to running itself. Update this whenever something gets
 - [ ] **Analyst agent:** read Printify orders and profits each week, compare them with ad spend, and feed the results to the Scout.
 - [ ] **Weekly schedule:** one scheduled run that chains every agent, plus a report to the owner (phone notification).
 - [ ] **Order fulfillment:** turn on "auto-approve orders" in Printify (an owner setting).
-- [ ] **Station map:** update automatically at the end of each run.
+- [ ] **Station map:** update automatically at the end of each run. *Half done (Dec 14):* `python3 tools/station_counts.py` counts every `COUNTS` number from the repository (open belt items, lessons, research reports, judge votes, art and media files) and shows which ones differ from the page; `--write FILE` changes only the `COUNTS` line. Tested on a copy only. It found 7 of 10 numbers on the page were out of date (the media ones had been stuck since Nov 20). Still by hand: the room reports, `TODO`, and republishing to the station link.
+- [ ] **Use the counter in the nightly cycle:** whoever updates the station (the Boss's last step) should run `python3 tools/station_counts.py --write station/index.html` instead of counting by hand, then republish. Not switched on yet: the first run will change 7 numbers on the map at once (see the Dec 14 Problem Solver report), so the Boss should see that first.
 - [ ] **Stock data for the big names FMP's free plan leaves out** (GOOG, AVGO, LLY and about 185 more). No other price source is reachable from this cloud yet; it needs the owner to pick one (free or paid) and allow its web address in the cloud's network settings.
 - [ ] **Printify shipping prices:** Printify's old shipping lookup now answers empty, so the profit sheet falls back to the newer one, which shows higher sweatshirt shipping ($8.79 vs $7.39). The Profit Analyst should confirm which is right.
 

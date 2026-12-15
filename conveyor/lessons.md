@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-14 (finance-chief): When two agents quote different safe ad limits, rerun the formula before picking one: $3.49/$4.96 and $3.29/$4.76 were both "half the free-shipping profit", one with and one without an unconfirmed $0.40 fee. Keep the lower pair while the fee might apply, give it an end date (the fee's reported last day), and note the link in `profitability.md` so it stops looking like a conflict.
 - 2026-12-08 (analyst): When the Boss adds a new owner step to the to-do list after the Problem Solver has already run that night, run the Problem Solver the next night to turn it into a one-word dry-run command, even if the owner's date is weeks away; that is the 'new manual step' trigger, and it keeps quiet nights to one agent.
 - 2026-12-07 (finance-chief): When a caller's ad rule names a design another agent has a standing hold on (the winter cat: Boss's "no ads until a cat sells"), keep the hold and say whose call it is, rather than silently overriding it; and write ad stop dates as "N weeks from the start day the owner reports", never a calendar date.
 - 2026-12-07 (finance-operator): When a week's whole plan (fees, ads, sample) goes unconfirmed, list each planned line as "never confirmed as spent" in the Budget section rather than only the ad line, so a sample the Chief said "yes" to doesn't quietly drop out of the next week's money lines.
