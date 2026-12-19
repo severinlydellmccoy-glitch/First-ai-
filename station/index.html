@@ -154,14 +154,14 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "17 Dec 2026, after the nightly run";
+const SNAPSHOT = "18 Dec 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 3, lessons: 108, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
+const COUNTS = { conveyor: 2, lessons: 111, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "17 Dec 2026",
+  updated: "18 Dec 2026",
   next: [
     ["By Sunday Dec 20, tell Claude: “publish”. That puts up the 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80 in fees. Winter designs sell through January, so sooner means longer in Etsy search.", "by Dec 20"],
     ["Post the free Pinterest pins, 1 or 2 a day, starting with the book pins (media/final/pinterest/)", "5 min a day"],
@@ -181,8 +181,8 @@ const REPORTS = {
   media: { manager: "Bay Manager", doing: "Resting. Pinterest pins ready for you to post; the station now shows the real count of media files.", why: "Pins are free and the shop needs to be seen.", next: "Next listing after the next design.", updated: "Dec 14, 9:30 pm" },
   sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden, 7 drafts waiting. 0 orders Dec 7 to 13.", why: "Nothing goes live without your OK.", next: "You: say “publish” by Dec 20 for the 4 winter listings.", updated: "Dec 14, 9:30 pm" },
   observatory: { manager: "Finance Chief", doing: "Weekly review: 0 orders, $0 spent, nothing in the ledger. Profit per sale unchanged. This week's plan: at most about $22 (publish fees, free pins, then $3-a-day ads on the book designs). Ad stop limits stay $3.29 and $4.76 per sale until Jan 17, then $3.49 and $4.96.", why: "The lower limits allow for Printify's reported holiday surcharge, not yet confirmed.", next: "Next weekly review Dec 21. Still waiting for your one-word “no ads” or the day ads start.", updated: "Dec 14, 9:30 pm" },
-  fixit: { manager: "Division Manager", doing: "Practice-ran “publish” again: the 4 winter listings are still ready. “Hide the Christmas cat” correctly waits until Dec 26. New: a date checker that warns when one of your to-do dates is close or has passed.", why: "So no deadline slips by unnoticed.", next: "Waits on your “publish” (by Dec 20). Next check Dec 20.", updated: "Dec 17, 9:30 pm" },
-  vault: { manager: "Vault Manager", doing: "Week-ahead report: a flat week; only Moderna and Lockheed passed, on Monday's index-change day. November jobs: -6,000. NVIDIA fell 7.8% Friday after a late filing.", why: "You asked for weekly and daily market facts. The safe stays at $0.", next: "Monday 7:45 am: the next daily report. Wednesday Dec 9: the Fed's rate decision. Thursday: the inflation report.", updated: "Dec 6, 7:45 pm" },
+  fixit: { manager: "Division Manager", doing: "Spread out the stock screen's monthly re-checks to 40 a day, so the free data allowance (240 a day) never runs out again. Tested without using any real requests.", why: "On Dec 18 a pile-up of re-checks used 235 of 240 requests.", next: "Waits on your “publish” (by Dec 20). Next check Dec 21.", updated: "Dec 18, 9:30 pm" },
+  vault: { manager: "Vault Manager", doing: "Friday's report: Moderna passed all three tests (+9.6% on 4.4x volume after cancer-vaccine news). The S&P 500 jumped 3.2% Thursday. Micron had record sales; Nike's sales fell 11%.", why: "You asked for daily market facts. The safe stays at $0.", next: "Sunday night: the week-ahead report.", updated: "Dec 18, 9:30 pm" },
 };
 
 // status: active = built and has work in it, empty = built but nothing made yet, planned = not built yet

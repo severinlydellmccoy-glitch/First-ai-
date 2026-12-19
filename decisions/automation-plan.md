@@ -16,6 +16,7 @@ How close the business is to running itself. Update this whenever something gets
 - [x] **Weekly stock table (Nov 29):** `tools/market/week_review.py` re-runs the tests for every day of the week in one command (it replaces the hand-written re-run from Nov 22), so the Sunday week-ahead report only needs the news part done by hand.
 - [x] **Market holidays (Nov 22):** `tools/market/market_calendar.py` holds the NYSE holidays and early closes through 2027. The Market Watcher checks it first; on a holiday it writes a two-line "market closed" note and makes no data requests (`daily_screen.py` also refuses to run). Needs the next year added each December.
 - [x] **Dividend-adjusted prices (Nov 22):** the stock screen now uses FMP's dividend-adjusted prices (free plan, same request count), so a dividend such as Costco's $30 special one doesn't look like a price drop.
+- [x] **Spread-out FMP re-checks (Dec 18):** `daily_screen.py` re-checks at most 40 not-in-free-plan tickers a run once their 30 days are up, oldest first, and leaves the rest for later runs, so a batch like the 185 due around Jan 17 takes about 6 days at 40 requests or fewer each instead of eating one day's allowance. `week_review.py` never re-checks them. `daily_screen.py --plan --today YYYY-MM-DD` shows a day's count without any requests.
 - [x] **Problem Solving Division:** the Problem Solver automates one or two manual jobs per cycle, under the owner's standing permission (`rules/working-with-me.md`, rule 6)
 
 ## Still manual: next to automate

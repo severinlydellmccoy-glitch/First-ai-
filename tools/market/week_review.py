@@ -5,7 +5,9 @@ Re-runs the owner's tests (same math as daily_screen.py) on every company the da
 for each trading day of one week, by cutting each company's price history off at that day.
 Also adds SPY (a fund that tracks the S&P 500) for the week's market move.
 
-Costs about 50 FMP requests (one per company, plus SPY). Known not-in-free-plan tickers are skipped.
+Costs about 50 FMP requests (one per company, plus SPY). Every ticker in fmp-not-free.json is skipped,
+however old its date: the 30-day re-checks belong to daily_screen.py only (capped there, 40 a run), so this
+script never spends requests on them and never rewrites that file.
 
 Usage:  python3 tools/market/week_review.py --start 2026-11-23 --end 2026-11-27 \
             --out investing/weekly/2026-11-29-week-data.json
@@ -31,7 +33,7 @@ def main():
     out, errors = {}, []
     for c in uni:
         s = c["symbol"]
-        if s in not_free and s != "SPY": continue
+        if s in not_free and s != "SPY": continue  # any date: re-checks are daily_screen.py's job (capped)
         if ds.CALLS["fmp"] >= a.budget: errors.append(f"{s}: over budget"); continue
         try: bars = ds.history(s)
         except LookupError: errors.append(f"{s}: not in free plan"); continue

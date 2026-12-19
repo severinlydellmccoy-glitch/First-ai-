@@ -14,13 +14,20 @@ This is data, not advice: it never says buy or sell.
 Saving requests: FMP's free plan answers 402 for many big tickers. Those are remembered in
 investing/daily/fmp-not-free.json and skipped for 30 days, so the daily allowance (250) goes to
 companies it can check, including ones further down the size list. Other errors get one retry at the end.
+Once a ticker's 30 days are up, at most --recheck-cap (default 40) of them are re-checked per run, oldest date
+first (ties: biggest company first); the rest wait for a later run. This spreads a big batch (185 tickers came
+due on one day on 2026-12-18) over several days so re-checks never eat the allowance for real companies.
 
 Usage:  python3 tools/market/daily_screen.py [--min-cap 50e9] [--out investing/daily] [--budget 240] [--limit N]
+                                             [--recheck-cap 40]
+        python3 tools/market/daily_screen.py --plan [--today YYYY-MM-DD] [--skip-file PATH]
+            (no requests at all: reads the skip file and prints how many re-checks would run that day)
 """
 import argparse, csv, datetime as dt, io, json, os, sys, time, urllib.request, urllib.error
 
 UA = "LiquidLav-Station/1.0"
 SKIP_DAYS = 30  # re-try a known not-in-free-plan ticker after this many days
+RECHECK_CAP = 40  # most due not-in-free-plan tickers to re-check in one run (oldest date first)
 CALLS = {"fmp": 0}
 MIN_VOL_RATIO, RSI_LOW, RSI_HIGH = 1.5, 50.0, 70.0
 
@@ -100,6 +107,19 @@ def analyse(bars):
     m["passes_all"] = m["high_volume"] and m["rsi_positive"] and m["ma_positive"]
     return m
 
+def plan_rechecks(not_free, symbols, today, cap=RECHECK_CAP):
+    """Split known not-in-free-plan tickers in `symbols` (biggest first) into
+    (fresh: still inside 30 days, recheck: due and picked this run, waiting: due but over the cap).
+    Pure function, no requests, so it can be tested with pretend dates."""
+    fresh, due = [], []
+    for i, s in enumerate(symbols):
+        if s not in not_free: continue
+        age = (today - dt.date.fromisoformat(not_free[s])).days
+        if age < SKIP_DAYS: fresh.append(s)
+        else: due.append((not_free[s], i, s))
+    due.sort()  # oldest date first, then biggest company first
+    return fresh, [s for *_, s in due[:cap]], [s for *_, s in due[cap:]]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--min-cap", type=float, default=50e9)
@@ -107,7 +127,22 @@ def main():
     ap.add_argument("--budget", type=int, default=240, help="most FMP requests to use (the free plan allows 250 a day)")
     ap.add_argument("--limit", type=int, default=0, help="only look at the largest N companies (0 = all)")
     ap.add_argument("--force", action="store_true", help="run even when the market is closed today")
+    ap.add_argument("--recheck-cap", type=int, default=RECHECK_CAP,
+                    help="most due not-in-free-plan tickers to re-check per run, oldest first (default 40)")
+    ap.add_argument("--plan", action="store_true", help="no requests: print how many re-checks would run, then stop")
+    ap.add_argument("--today", help="pretend date for --plan only (YYYY-MM-DD)")
+    ap.add_argument("--skip-file", help="skip file for --plan (default <out>/fmp-not-free.json)")
     a = ap.parse_args()
+    if a.today and not a.plan: raise SystemExit("--today only works with --plan (a real run must use the real date).")
+    if a.plan:
+        path = a.skip_file or os.path.join(a.out, "fmp-not-free.json")
+        nf = json.load(open(path))
+        day = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+        fresh, rc, wait = plan_rechecks(nf, list(nf), day, a.recheck_cap)
+        print(f"{day}: {len(nf)} known not-in-free-plan; {len(fresh)} still skipped (under {SKIP_DAYS} days), "
+              f"{len(rc)} re-checked today (cap {a.recheck_cap}), {len(wait)} due but waiting for a later run.")
+        print(f"Re-checks cost about {len(rc)} of the {a.budget} requests (one each).")
+        return
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import market_calendar as mc  # holiday list: on a closed day, stop before any data request
     st, why = mc.status(mc.today_central())
@@ -121,7 +156,8 @@ def main():
     try: not_free = json.load(open(skip_path))
     except (OSError, ValueError): not_free = {}
     today = dt.date.today()
-    fresh = lambda s: s in not_free and (today - dt.date.fromisoformat(not_free[s])).days < SKIP_DAYS
+    fresh_l, recheck, waiting = plan_rechecks(not_free, [c["symbol"] for c in uni], today, a.recheck_cap)
+    hold = set(fresh_l) | set(waiting)  # skipped this run; `recheck` ones get one request each
     results, errors, skipped, retry, unchecked = [], [], [], [], []
     def run(c):
         try:
@@ -136,7 +172,7 @@ def main():
             return f"{c['symbol']}: {type(e).__name__}"
         time.sleep(0.25)
     for c in uni:
-        if fresh(c["symbol"]): skipped.append(c["symbol"]); continue
+        if c["symbol"] in hold: skipped.append(c["symbol"]); continue
         if CALLS["fmp"] >= a.budget: unchecked.append(c["symbol"]); continue
         err = run(c)
         if err: retry.append((c, err))
@@ -152,7 +188,8 @@ def main():
     hot = sorted([r for r in results if r["rsi_overheated"]], key=lambda r: -r["rsi"])
     with open(os.path.join(a.out, f"{day}-screen.json"), "w") as f:
         json.dump({"data_date": day, "checked": len(results), "universe": len(uni), "fmp_requests": CALLS["fmp"],
-                   "skipped_not_in_free_plan": skipped, "unchecked_over_budget": unchecked, "errors": errors,
+                   "skipped_not_in_free_plan": skipped,
+                   "rechecked_not_in_free_plan": recheck, "recheck_waiting": waiting, "unchecked_over_budget": unchecked, "errors": errors,
                    "passes_all": passing, "high_volume_other": watch, "overheated": hot,
                    # the 5 busiest checked names even when none reach 1.5x, so a quiet day can still say how close they came
                    "volume_leaders": [{k: r[k] for k in ("symbol", "vol_ratio", "change_pct", "rsi", "ma_positive")}
@@ -168,6 +205,7 @@ def main():
           "", "### High volume only (didn't pass every test)", head, *([row(r) for r in watch[:15]] or ["| none | | | | | | | |"]),
           "", "### Overheated (RSI above 70)", ", ".join(f"{r['symbol']} ({r['rsi']})" for r in hot) or "none"]
     if skipped: md += ["", f"Not in FMP's free plan (known, skipped to save requests): {len(skipped)} companies, for example {', '.join(skipped[:12])}."]
+    if recheck or waiting: md += ["", f"30-day re-checks of not-in-free-plan companies: {len(recheck)} today (cap {a.recheck_cap}), {len(waiting)} waiting for a later run."]
     if unchecked: md += ["", f"Not checked today (daily request allowance used up): {len(unchecked)} companies: {', '.join(unchecked[:20])}{' …' if len(unchecked) > 20 else ''}"]
     if errors: md += ["", f"Couldn't check: {', '.join(errors[:20])}{' …' if len(errors) > 20 else ''}"]
     md += ["", "Prices are adjusted for dividends, so a dividend payout doesn't count as a price drop.",
