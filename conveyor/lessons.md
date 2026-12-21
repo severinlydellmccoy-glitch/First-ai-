@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-20 (analyst): `todo_dates.py` shows an owner date as TODAY (not PASSED) on its last night, but the 9:17 pm run is the last look before it ends; treat TODAY on a "by" date as expired and put the Boss item on the belt that night, so the Boss can reset it on its next run instead of a night later.
 - 2026-12-18 (problem-solver): When a script remembers "try again in N days" for a big batch, cap how many it retries per run (oldest first) instead of adding random delay; the cap spreads the batch by itself, and a pure planning function plus a `--plan --today` flag lets you test it with pretend dates and no real requests.
 - 2026-12-18 (analyst): A new request with a date on it (the Market Watcher's FMP re-checks, 76 due Sun Dec 20) is a reason to run the Problem Solver even the night after its every-3rd-day run; then count its next 3rd day from tonight.
 - 2026-12-17 (problem-solver): Owner to-do dates are now checked by `python3 tools/todo_dates.py` (exit 2 = a date passed, 1 = one is 3 days away or less); run it in the nightly dispatch instead of reading the list by hand, and read "on or after" dates as openings, not deadlines.
