@@ -154,34 +154,34 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "20 Dec 2026, after the nightly run (quiet night)";
+const SNAPSHOT = "21 Dec 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 3, lessons: 113, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
+const COUNTS = { conveyor: 2, lessons: 115, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "20 Dec 2026",
+  updated: "21 Dec 2026",
   next: [
-    ["By Sunday Dec 20, tell Claude: “publish”. That puts up the 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80 in fees. Winter designs sell through January, so sooner means longer in Etsy search.", "by Dec 20"],
+    ["Whenever you're ready, tell Claude: “publish”. That puts up the 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80 in fees. No deadline now, but winter designs sell through January, so sooner is better.", "when ready"],
     ["Post the free Pinterest pins, 1 or 2 a day, starting with the book pins (media/final/pinterest/)", "5 min a day"],
-    ["Check two Etsy settings (buyer pays shipping on tote and candle, Offsite Ads off), then ads at $3 a day on the book sweatshirt and hoodie only, and tell Claude the day you start", "10 minutes"],
+    ["Check two Etsy settings (buyer pays shipping on tote and candle, Offsite Ads off), then ads at $3 a day on the book sweatshirt and hoodie only (best after Christmas) and tell Claude the day you start, or say “no ads”", "10 minutes"],
   ],
-  done: ["Weekly money review: 0 orders, $0 spent", "Station numbers now counted by a script", "Publish command practice-run: ready"],
-  goal: "Winter listings live by Dec 20; first sale from pins or small ads.",
+  done: ["Weekly money review: 0 orders, $0 spent", "No to-do date left in the past", "Stock screen re-checks capped at 40 a day"],
+  goal: "Winter listings live in January; first sale from pins or small ads.",
 };
 
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
-  core: { manager: "Boss", doing: "Moved the “publish” date to Sun Dec 20, since Dec 13 passed with no word from you. A passed date is never taken as a yes. Put in this week's money plan and the ad limits.", why: "Winter designs sell through January; every day they're up counts.", next: "You: “publish” by Dec 20, then pins, then small ads.", updated: "Dec 14, 9:30 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 103 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 14, 9:30 pm" },
+  core: { manager: "Boss", doing: "Dropped the “publish” deadline: Dec 20 passed with no word, and a passed date is never a yes. It's now “whenever you're ready”. Put in the Dec 21 to 27 money plan.", why: "Christmas is over, but winter designs sell through January.", next: "You: “publish”, then pins, then small ads (or “no ads”).", updated: "Dec 21, 9:30 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 115 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 21, 9:30 pm" },
   research: { manager: "Lab Manager", doing: "Resting. The Nov 25 post-Christmas check is still current.", why: "Nothing new could be listed before the Christmas cut-off.", next: "Recheck Valentine and January ideas Dec 28 to Jan 2.", updated: "Nov 30, 10:00 pm" },
   prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
   art: { manager: "Studio Manager", doing: "Resting. The winter cat is finished.", why: "No new design was picked.", next: "Wait for the Boss's next pick.", updated: "Nov 30, 10:00 pm" },
   media: { manager: "Bay Manager", doing: "Resting. Pinterest pins ready for you to post; the station now shows the real count of media files.", why: "Pins are free and the shop needs to be seen.", next: "Next listing after the next design.", updated: "Dec 14, 9:30 pm" },
-  sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden, 7 drafts waiting. 0 orders Dec 7 to 13.", why: "Nothing goes live without your OK.", next: "You: say “publish” by Dec 20 for the 4 winter listings.", updated: "Dec 14, 9:30 pm" },
-  observatory: { manager: "Finance Chief", doing: "Weekly review: 0 orders, $0 spent, nothing in the ledger. Profit per sale unchanged. This week's plan: at most about $22 (publish fees, free pins, then $3-a-day ads on the book designs). Ad stop limits stay $3.29 and $4.76 per sale until Jan 17, then $3.49 and $4.96.", why: "The lower limits allow for Printify's reported holiday surcharge, not yet confirmed.", next: "Next weekly review Dec 21. Still waiting for your one-word “no ads” or the day ads start.", updated: "Dec 14, 9:30 pm" },
-  fixit: { manager: "Division Manager", doing: "Spread out the stock screen's monthly re-checks to 40 a day, so the free data allowance (240 a day) never runs out again. Tested without using any real requests.", why: "On Dec 18 a pile-up of re-checks used 235 of 240 requests.", next: "Waits on your “publish” (by Dec 20). Next check Dec 21.", updated: "Dec 18, 9:30 pm" },
+  sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden, 7 drafts waiting. 0 orders Dec 14 to 20.", why: "Nothing goes live without your OK.", next: "You: say “publish” for the 4 winter listings whenever you're ready.", updated: "Dec 21, 9:30 pm" },
+  observatory: { manager: "Finance Chief", doing: "Weekly review: fifth week with 0 sales and $0 spent. Profit per sale unchanged. Dec 21 to 27 plan: at most about $22 (publish fees, free pins, $3-a-day ads on the book designs only). Investment pool: $0, share not set.", why: "Without pins or ads, the shop isn't being seen.", next: "Next weekly review Dec 28. Still asking for “no ads” or the day ads start.", updated: "Dec 21, 9:30 pm" },
+  fixit: { manager: "Division Manager", doing: "Practice-ran “publish” and “hide the Christmas cat” (ready from Dec 26): both fine. Brought the automation plan up to date and added 2028 market holidays to the calendar.", why: "So the stock reports skip holidays correctly.", next: "Waits on your “publish”. “Hide the Christmas cat” on or after Dec 26. Next check Dec 24.", updated: "Dec 21, 9:30 pm" },
   vault: { manager: "Vault Manager", doing: "Friday's report: Moderna passed all three tests (+9.6% on 4.4x volume after cancer-vaccine news). The S&P 500 jumped 3.2% Thursday. Micron had record sales; Nike's sales fell 11%.", why: "You asked for daily market facts. The safe stays at $0.", next: "Sunday night: the week-ahead report.", updated: "Dec 18, 9:30 pm" },
 };
 

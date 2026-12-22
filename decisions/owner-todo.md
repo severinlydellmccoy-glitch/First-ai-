@@ -1,6 +1,6 @@
 # Owner to-do list
 
-Last updated: 2026-12-14 by the Boss (today's changes: `decisions/2026-12-14-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-14-finance-decisions.md`).
+Last updated: 2026-12-21 by the Boss (today's changes: `decisions/2026-12-21-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-21-finance-decisions.md`).
 
 Tick a box by changing `[ ]` to `[x]`, or tell Claude "done". Nothing goes live and no price changes until you say so. For listings, write the word **"publish"**.
 
@@ -8,22 +8,23 @@ Tick a box by changing `[ ]` to `[x]`, or tell Claude "done". Nothing goes live 
 
 ## Do next
 
-1. **By Sunday Dec 20, tell Claude: "publish".** That puts up 4 winter listings: the winter cat sweatshirt and hoodie, and the Blanket Cocoa book sweatshirt and hoodie. About $0.80 in fees. Winter designs sell through January, so the sooner they go up, the longer they're in Etsy search. To look first: Printify > My products.
+1. **Whenever you're ready, tell Claude: "publish".** That puts up 4 winter listings: the winter cat sweatshirt and hoodie, and the Blanket Cocoa book sweatshirt and hoodie. About $0.80 in fees. There's no deadline now, because Christmas is over; but winter designs sell through January, so the sooner they go up, the longer they're in Etsy search. To look first: Printify > My products.
 2. **Post the Pinterest pins, 1 or 2 a day.** They're free, ready to post, and come with steps, in `media/final/pinterest/`. Start with the book pins.
-3. **Check two Etsy settings, then start small ads, and tell Claude the day you start.**
+3. **Check two Etsy settings, then start small ads, and tell Claude the day you start** (or say "no ads").
    - Shop Manager > Settings > Delivery settings: the buyer pays shipping on the tote and candle.
    - Shop Manager > Settings > Offsite Ads: opt out.
-   - Then Shop Manager > Marketing > Etsy Ads: $3 a day, **on the book sweatshirt and hoodie only**.
+   - Then Shop Manager > Marketing > Etsy Ads: $3 a day, **on the book sweatshirt and hoodie only**. Starting after Christmas wastes less, since the holidays are slow.
 
-Dates: publish by **Sun Dec 20**. Ads stop **2 weeks after the day you start them** if they bring no sale. Hide the Christmas cat **on or after Dec 26**.
+Dates: publish **whenever you're ready**. Ads stop **2 weeks after the day you start them** if they bring no sale. Hide the Christmas cat **on or after Dec 26**.
 
 ## Money ($25 to $50 a week, you approve every purchase)
 
-- [ ] **Week of Dec 14 to 20 (at most about $22).** Recommendation: yes, in this order.
-  1. "Publish" the 4 winter cat and Blanket Cocoa items (about $0.80).
+- [ ] **Week of Dec 21 to 27 (at most about $22).** Recommendation: yes, in this order.
+  1. "Publish" the 4 winter cat and Blanket Cocoa items, if you say so (about $0.80).
   2. Post the pins ($0), book pins first.
   3. Etsy Ads at $3 a day, **only on the book sweatshirt and hoodie**, after the two settings (at most about $21 this week).
   - Book sample sweatshirt (about $27): wait for now.
+  - No ads on Christmas designs, the tote, the candle or the sticker.
 - [ ] **Ad rule (no end date):**
   - At most $3 a day in total.
   - Only on the book sweatshirts and hoodies. The winter cat can join once a cat design sells, or once the book ads make a sale.
@@ -54,7 +55,7 @@ Dates: publish by **Sun Dec 20**. Ads stop **2 weeks after the day you start the
 - [x] Cat hoodie draft, 10 Pinterest pins, white cat mockup (Nov 20 to 21).
 - [x] Dachshund, second book design and winter cat: designs, copy and drafts (Nov 21 to 25). Our printer identified: Printify Choice (Nov 24).
 - [x] Tote and candle price drop traced. Cyber Week check: no Etsy fee change (Nov 25 to 26).
-- [x] Weekly money checks (Nov 30, Dec 7 and Dec 14): 0 orders, $0 spent. Christmas season closed out: the Christmas drafts wait for next year (Dec 7). The "publish" command rechecked and still ready (Dec 14).
+- [x] Weekly money checks (Nov 30, Dec 7, Dec 14 and Dec 21): 0 orders, $0 spent. Christmas season closed out: the Christmas drafts wait for next year (Dec 7). The "publish" and "hide the Christmas cat" commands rechecked and still ready (Dec 21). The Dec 20 publish date passed with no answer, so nothing was published.
 
 ## Not now
 
