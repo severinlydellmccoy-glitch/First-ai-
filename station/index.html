@@ -155,14 +155,14 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "23 Dec 2026, after the nightly run (quiet night)";
+const SNAPSHOT = "24 Dec 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 2, lessons: 117, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
+const COUNTS = { conveyor: 3, lessons: 119, reports: 6, approved: 18, denied: 45, prospects: 26, drafts: 18, finals: 10, mediaDrafts: 17, mediaFinals: 36 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "23 Dec 2026",
+  updated: "24 Dec 2026",
   next: [
     ["Whenever you're ready, tell Claude: “publish”. That puts up the 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80 in fees. No deadline now, but winter designs sell through January, so sooner is better.", "when ready"],
     ["Post the free Pinterest pins, 1 or 2 a day, starting with the book pins (media/final/pinterest/)", "5 min a day"],
@@ -175,15 +175,15 @@ const TODO = {
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
   core: { manager: "Boss", doing: "Dropped the “publish” deadline: Dec 20 passed with no word, and a passed date is never a yes. It's now “whenever you're ready”. Put in the Dec 21 to 27 money plan.", why: "Christmas is over, but winter designs sell through January.", next: "You: “publish”, then pins, then small ads (or “no ads”).", updated: "Dec 21, 9:30 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 115 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 21, 9:30 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 119 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 24, 9:30 pm" },
   research: { manager: "Lab Manager", doing: "Resting. The Nov 25 post-Christmas check is still current.", why: "Nothing new could be listed before the Christmas cut-off.", next: "Recheck Valentine and January ideas Dec 28 to Jan 2.", updated: "Nov 30, 10:00 pm" },
   prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
   art: { manager: "Studio Manager", doing: "Resting. The winter cat is finished.", why: "No new design was picked.", next: "Wait for the Boss's next pick.", updated: "Nov 30, 10:00 pm" },
   media: { manager: "Bay Manager", doing: "Resting. Pinterest pins ready for you to post; the station now shows the real count of media files.", why: "Pins are free and the shop needs to be seen.", next: "Next listing after the next design.", updated: "Dec 14, 9:30 pm" },
   sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden, 7 drafts waiting. 0 orders Dec 14 to 20.", why: "Nothing goes live without your OK.", next: "You: say “publish” for the 4 winter listings whenever you're ready.", updated: "Dec 21, 9:30 pm" },
   observatory: { manager: "Finance Chief", doing: "Weekly review: fifth week with 0 sales and $0 spent. Profit per sale unchanged. Dec 21 to 27 plan: at most about $22 (publish fees, free pins, $3-a-day ads on the book designs only). Investment pool: $0, share not set.", why: "Without pins or ads, the shop isn't being seen.", next: "Next weekly review Dec 28. Still asking for “no ads” or the day ads start.", updated: "Dec 21, 9:30 pm" },
-  fixit: { manager: "Division Manager", doing: "Practice-ran “publish” and “hide the Christmas cat” (ready from Dec 26): both fine. Brought the automation plan up to date and added 2028 market holidays to the calendar.", why: "So the stock reports skip holidays correctly.", next: "Waits on your “publish”. “Hide the Christmas cat” on or after Dec 26. Next check Dec 24.", updated: "Dec 21, 9:30 pm" },
-  vault: { manager: "Vault Manager", doing: "Friday's report: Moderna passed all three tests (+9.6% on 4.4x volume after cancer-vaccine news). The S&P 500 jumped 3.2% Thursday. Micron had record sales; Nike's sales fell 11%.", why: "You asked for daily market facts. The safe stays at $0.", next: "Sunday night: the week-ahead report.", updated: "Dec 18, 9:30 pm" },
+  fixit: { manager: "Division Manager", doing: "Practice-ran “publish” (all 8 steps ready, or the 4 winter ones with Christmas left out) and “hide the Christmas cat” (waits for Dec 26). Updated the automation plan. The station checker now also spots old room reports and a stale to-do box.", why: "So this map stays true without anyone checking it by hand.", next: "Waits on your “publish”. From Dec 26 you can say “hide the Christmas cat”. Next check Dec 27.", updated: "Dec 24, 9:30 pm" },
+  vault: { manager: "Vault Manager", doing: "Thursday's report: nothing passed all three tests. Roblox traded heavily for the second time in three days, and the FTC sued it over child safety. Core inflation was 3.4%, the highest since Oct 2023. The S&P 500 rose 0.8%.", why: "You asked for daily market facts. The safe stays at $0.", next: "Market closed Christmas Day. Sunday Dec 27: the week-ahead report; Monday Dec 28: the next daily report.", updated: "Dec 24, 9:30 pm" },
 };
 
 // status: active = built and has work in it, empty = built but nothing made yet, planned = not built yet

@@ -7,6 +7,7 @@ station page is found) the number the page shows now, marking differences.
     python3 tools/station_counts.py                     # print the numbers
     python3 tools/station_counts.py --json              # one line of JSON
     python3 tools/station_counts.py --write FILE.html   # update only the COUNTS line in FILE
+    python3 tools/station_counts.py --check             # what on the page is out of date (exit 1 if any)
 
 --write changes nothing but the numbers inside `const COUNTS = { ... };`.
 Keys this script can't count are left as they are. It never publishes the page;
@@ -23,12 +24,30 @@ How each number is counted:
   finals       .png files in art/final/
   mediaDrafts  files under media/drafts/ (all subfolders, not .gitkeep/README)
   mediaFinals  files under media/final/ (same rule)
+
+--check (read only) also looks past the numbers and lists what needs a hand
+update before republishing:
+  - COUNTS numbers that differ from the repository
+  - the TODO box, if its "updated" date is older than the "Last updated" date
+    in decisions/owner-todo.md
+  - room reports (REPORTS) whose "updated" date is older than that room's
+    newest dated file (Boss decisions, Problem Solver reports, Scout and
+    Prospector reports, finance files, Market Watcher reports)
+  - "N shared lessons" in any room report, if N isn't the lessons count
+Exit code 0 = all current, 1 = something to update. Dates are US Central;
+`--today YYYY-MM-DD` pretends a different day (for testing).
 """
 import argparse
 import json
 import re
 import sys
+from datetime import date, datetime
 from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # very old Python
+    ZoneInfo = None
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTS_RE = re.compile(r"const COUNTS\s*=\s*\{([^}]*)\}\s*;")
@@ -115,13 +134,133 @@ def write(path, new):
     return old, merged
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+FILE_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-")
+# room id on the page -> (folder, file-name ending) pairs whose newest dated file
+# means the room's manager has news to report
+ROOM_SOURCES = {
+    "core": [("decisions", "-boss-decision.md")],
+    "fixit": [("decisions", "-problem-solver.md")],
+    "research": [("research/scout", ".md")],
+    "prospecting": [("research/prospecting", ".md")],
+    "observatory": [("finance", ".md")],
+    "vault": [("investing/daily", "-report.md"), ("investing/weekly", "-week-ahead.md")],
+}
+
+
+def central_today():
+    if ZoneInfo is not None:
+        return datetime.now(ZoneInfo("America/Chicago")).date()
+    return date.today()
+
+
+def parse_short_date(text, today):
+    """'Dec 21, 9:30 pm' or '23 Dec 2026' -> date (no year: the year nearest today)."""
+    m = re.search(r"(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})", text)
+    if m and m.group(2).lower() in MONTHS:
+        return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+    m = re.search(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?", text)
+    if not m or m.group(1).lower() not in MONTHS:
+        return None
+    mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
+    if m.group(3):
+        return date(int(m.group(3)), mon, day)
+    # the year that puts the date closest to today (so "Dec 30" read on Jan 2 is last year)
+    return min((date(y, mon, day) for y in (today.year - 1, today.year, today.year + 1)),
+               key=lambda d: abs((d - today).days))
+
+
+def newest_file_date(root, sources, today):
+    best = None
+    for folder, ending in sources:
+        f = root / folder
+        if not f.is_dir():
+            continue
+        for p in f.iterdir():
+            m = FILE_DATE.match(p.name)
+            if p.is_file() and m and p.name.endswith(ending):
+                d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                if d <= today and (best is None or d > best[0]):
+                    best = (d, f"{folder}/{p.name}")
+    return best
+
+
+def read_reports(text):
+    """room id -> (updated text, whole line) from the page's REPORTS block."""
+    m = re.search(r"const REPORTS\s*=\s*\{(.*?)\n\};", text, re.S)
+    out = {}
+    if not m:
+        return out
+    for line in m.group(1).splitlines():
+        r = re.match(r"\s*(\w+)\s*:\s*\{.*updated:\s*\"([^\"]*)\"", line)
+        if r:
+            out[r.group(1)] = (r.group(2), line)
+    return out
+
+
+def check(page_text, root=ROOT, today=None):
+    """List of plain-words problems with the page (empty list = all current)."""
+    today = today or central_today()
+    problems = []
+    new = count(root)
+    shown = read_page_counts(page_text)[1] or {}
+    for k, v in new.items():
+        if k in shown and shown[k] != v:
+            problems.append(f"COUNTS {k}: page shows {shown[k]}, repository has {v} (fix with --write)")
+
+    todo_page = re.search(r"const TODO\s*=\s*\{\s*updated:\s*\"([^\"]*)\"", page_text)
+    todo_file = root / "decisions" / "owner-todo.md"
+    if todo_page and todo_file.is_file():
+        fm = re.search(r"Last updated:\s*(\d{4})-(\d{2})-(\d{2})", todo_file.read_text(encoding="utf-8"))
+        pd = parse_short_date(todo_page.group(1), today)
+        if fm and pd:
+            fd = date(int(fm.group(1)), int(fm.group(2)), int(fm.group(3)))
+            if pd < fd:
+                problems.append(f"TODO box: updated {pd}, but owner-todo.md was updated {fd}; copy the top 3 again")
+
+    reports = read_reports(page_text)
+    for room, sources in ROOM_SOURCES.items():
+        if room not in reports:
+            continue
+        upd_text, _ = reports[room]
+        rd = parse_short_date(upd_text, today)
+        newest = newest_file_date(root, sources, today)
+        if rd and newest and newest[0] > rd:
+            problems.append(f"REPORTS {room}: updated {rd}, but {newest[1]} is newer; rewrite this room's report")
+
+    n_lessons = new["lessons"]
+    for room, (_, line) in reports.items():
+        for n in re.findall(r"(\d+) shared lessons", line):
+            if int(n) != n_lessons:
+                problems.append(f"REPORTS {room}: says {n} shared lessons, lessons.md has {n_lessons}")
+    return problems
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--write", metavar="FILE", help="update only the COUNTS line in this HTML file")
     ap.add_argument("--json", action="store_true", help="print one line of JSON")
     ap.add_argument("--page", default=str(ROOT / "station" / "index.html"),
                     help="page to compare against when printing (default station/index.html)")
+    ap.add_argument("--check", action="store_true",
+                    help="list what on the page is out of date (read only; exit 1 if anything is)")
+    ap.add_argument("--today", metavar="YYYY-MM-DD", help="pretend today is this Central date (for --check tests)")
     a = ap.parse_args()
+
+    if a.check:
+        page = Path(a.page)
+        if not page.is_file():
+            sys.exit(f"No page at {page}")
+        today = date.fromisoformat(a.today) if a.today else None
+        problems = check(page.read_text(encoding="utf-8"), today=today)
+        if not problems:
+            print(f"Station page is current ({page.name}).")
+            return
+        print(f"{len(problems)} thing(s) on {page.name} to update before republishing:")
+        for p in problems:
+            print(f"  - {p}")
+        sys.exit(1)
 
     new = count()
     if a.json:
