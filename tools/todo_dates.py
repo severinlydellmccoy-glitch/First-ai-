@@ -16,11 +16,15 @@ are treated as deadlines or due dates.
 
 Each date gets one of:
   PASSED     the date (or the end of a range) is before today
+  ENDS TONIGHT  today is the last day of a range ("Dec 21 to 27") or of a
+             "by"/"until" date: tonight's 9:17 pm run is the last look, so
+             treat it as expired and put the Boss item on the belt tonight
   TODAY      it is today, or today falls inside a range
   SOON       it is 1 to --days days away
 Dates further out are listed only with --all.
 
-Exit code: 0 nothing flagged, 1 something is SOON or TODAY, 2 something PASSED.
+Exit code: 0 nothing flagged, 1 something is SOON, TODAY or ENDS TONIGHT,
+2 something PASSED.
 What to do with the result (for example "a publish date passed: put an item on
 the belt for the Boss") is up to the Analyst; this script never adds items.
 """
@@ -47,6 +51,8 @@ DATE_RE = re.compile(
     r"\b" + MON + r"\s+(\d{1,2})\b"
     r"(?:\s*(?:to|-|–|through)\s*(?:" + MON + r"\s+)?(\d{1,2})\b)?")
 OPENS_RE = re.compile(r"\b(on or after|after|from)\s*$", re.I)
+# "by Dec 20", "by Sunday Dec 20", "until Jan 17": the date is a last day
+BY_RE = re.compile(r"\b(by|until|no later than)\s+(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?$", re.I)
 
 
 def central_today():
@@ -107,6 +113,7 @@ def find_dates(path, today):
                     "start": start.isoformat(),
                     "end": end.isoformat(),
                     "kind": kind,
+                    "by": bool(BY_RE.search(plain[:m.start()])),
                     "context": plain[:140],
                 })
     return found
@@ -117,6 +124,8 @@ def classify(item, today, days):
     end = dt.date.fromisoformat(item["end"])
     if end < today:
         return "PASSED", (today - end).days
+    if today == end and (start != end or item.get("by")):
+        return "ENDS TONIGHT", 0
     if start <= today <= end:
         return "TODAY", 0
     away = (start - today).days
@@ -140,7 +149,7 @@ def main():
         it["status"], it["days"] = classify(it, today, args.days)
 
     shown = [it for it in items if args.all or it["status"] != "LATER"]
-    order = {"PASSED": 0, "TODAY": 1, "SOON": 2, "LATER": 3}
+    order = {"PASSED": 0, "ENDS TONIGHT": 1, "TODAY": 2, "SOON": 3, "LATER": 4}
     shown.sort(key=lambda it: (order[it["status"]], it["start"], it["line"]))
 
     if args.json:
@@ -154,18 +163,20 @@ def main():
                 when = f"open for {it['days']} day(s), step not done yet?"
             elif it["status"] == "PASSED":
                 when = f"passed {it['days']} day(s) ago"
+            elif it["status"] == "ENDS TONIGHT":
+                when = "last night tonight, treat as expired"
             elif it["status"] == "TODAY":
                 when = "today" if it["start"] == it["end"] else "running now"
             else:
                 when = f"in {it['days']} day(s)"
             label = "opens" if it["kind"] == "opens" else "due"
-            print(f"{it['status']:<6} {it['text']:<16} {label}, {when}  (line {it['line']}, {it['section']})")
-            print(f"       {it['context']}")
+            print(f"{it['status']:<12} {it['text']:<16} {label}, {when}  (line {it['line']}, {it['section']})")
+            print(f"             {it['context']}")
 
     statuses = {it["status"] for it in items}
     if "PASSED" in statuses:
         return 2
-    if statuses & {"TODAY", "SOON"}:
+    if statuses & {"ENDS TONIGHT", "TODAY", "SOON"}:
         return 1
     return 0
 

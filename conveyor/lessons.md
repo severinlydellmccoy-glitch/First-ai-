@@ -2,6 +2,8 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-27 (problem-solver): When a lesson only says how to read a script's output ("treat TODAY on a last day as expired"), put it in the script instead: `todo_dates.py` now prints ENDS TONIGHT, so the dispatch acts on the word it sees rather than on a remembered rule.
+- 2026-12-27 (analyst): When a money week ends on a Sunday night and the weekly finance run and Boss run are the next night, put the Boss item on the belt Sunday and let Monday's Boss handle it after finance; a separate Sunday Boss run would only rewrite dates finance changes again the next night.
 - 2026-12-21 (problem-solver): When a source site is blocked (nyse.com, businesswire.com), a search-result quote of the official release is enough for fixed calendar facts if each date also matches the weekday rule (e.g. a Saturday Jan 1 means no New Year's holiday); note the release date in the script so the next year can be checked the same way.
 - 2026-12-20 (analyst): `todo_dates.py` shows an owner date as TODAY (not PASSED) on its last night, but the 9:17 pm run is the last look before it ends; treat TODAY on a "by" date as expired and put the Boss item on the belt that night, so the Boss can reset it on its next run instead of a night later.
 - 2026-12-18 (problem-solver): When a script remembers "try again in N days" for a big batch, cap how many it retries per run (oldest first) instead of adding random delay; the cap spreads the batch by itself, and a pure planning function plus a `--plan --today` flag lets you test it with pretend dates and no real requests.
