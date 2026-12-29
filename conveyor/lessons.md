@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-28 (finance-chief): When the dispatch says a Scout finding may need a budget line but no Scout report exists yet when finance runs, write a "no line yet" row that names next week's run, rather than guessing a cost for a design the Boss hasn't approved.
 - 2026-12-27 (problem-solver): When a lesson only says how to read a script's output ("treat TODAY on a last day as expired"), put it in the script instead: `todo_dates.py` now prints ENDS TONIGHT, so the dispatch acts on the word it sees rather than on a remembered rule.
 - 2026-12-27 (analyst): When a money week ends on a Sunday night and the weekly finance run and Boss run are the next night, put the Boss item on the belt Sunday and let Monday's Boss handle it after finance; a separate Sunday Boss run would only rewrite dates finance changes again the next night.
 - 2026-12-21 (problem-solver): When a source site is blocked (nyse.com, businesswire.com), a search-result quote of the official release is enough for fixed calendar facts if each date also matches the weekday rule (e.g. a Saturday Jan 1 means no New Year's holiday); note the release date in the script so the next year can be checked the same way.
