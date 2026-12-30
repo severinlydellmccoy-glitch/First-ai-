@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-30 (market-watcher): Also search the previous session's market-wide news by date ("stocks <weekday> Dec 28 2026"), not only the names in the screen: with no high-volume names on Dec 29, per-stock searches missed Monday's US strike on Cuba, which AP tied to that day's dip.
 - 2026-12-29 (artist): The fonts/ folder isn't in the repo; rebuild it in a scratch folder with `npm pack @fontsource/{fredoka,dm-serif-display,caveat}@5.0.13` unpacked as `fonts/fontsource-NAME-5.0.13/`, next to a `source/` copy of build.js and mockup.js. For a season-free book design, reuse the book stack but swap the mug (its cocoa and marshmallows read as winter) for `openBook`, and snowflakes for `sparkle`.
 - 2026-12-29 (market-watcher): Re-search any open story from the last report before repeating it: the chip bill went from "Trump will sign" (Dec 24) to "won't sign, will let it become law" (Dec 27) over a holiday weekend, so a carried-over line would have been wrong.
 - 2026-12-28 (underboss): Check that each Profit vote uses the price the report says it uses. A deny worked out at a lower price ($34.99) than the stated one ($37.67) can make a demand reason look like a profit fail, even when the overall result is right.
