@@ -16,7 +16,7 @@ const tiles = [
   ["holiday-cat-ornament-remover", "light"], ["holiday-cat-ornament-remover", "forest"], ["holiday-cat-ornament-remover", "white"],
   ["holiday-cat-tree-inspection", "light"], ["holiday-cat-tree-inspection", "forest"],
   ["book-lover-snowed-in", "light"], ["book-lover-snowed-in", "navy"],
-  ...["black", "navy", "white", "light", "grey"].map(s => ["book-lover-blanket-cocoa-chapter", s]),
+  ...["book-lover-blanket-cocoa-chapter", "book-lover-everyday"].flatMap(n => ["black", "navy", "white", "light", "grey"].map(s => [n, s])),
   ...["dachshund-extra-long-cheer", "dachshund-in-charge-of-lights"].flatMap(n => ["black", "navy", "white", "light", "grey"].map(s => [n, s])),
   ...["winter-cat-snow-complaint", "winter-cat-under-the-blanket"].flatMap(n => ["black", "navy", "white", "light", "grey"].map(s => [n, s])),
 ];

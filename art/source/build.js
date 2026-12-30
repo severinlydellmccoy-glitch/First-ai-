@@ -341,6 +341,48 @@ const DESIGNS = {
     ${text("Cocoa.", 750, 1510, 245, "DM Serif Display", c.book, { weight: 400 })}
     ${text("chapter twelve.", 750, 1720, 215, "Caveat", c.bookAccent)}`,
 
+  // Everyday book design (2026-12-29): season-free, no snow, cocoa, blankets, holidays or hearts.
+  // Picked option (was option A): the book stack from "snowed in", with an open book and a bookmark ribbon on top instead of the mug.
+  "book-lover-everyday": (c) => `
+    ${[[230, 520, 1.3, P.gold], [1270, 480, 1.5, P.mustard], [1250, 1000, 0.8, P.gold], [250, 1060, 0.9, P.mustard]].map(([x, y, s, col]) => sparkle(x, y, s, col)).join("")}
+    <g transform="translate(750 905) scale(1.15) translate(-750 -1015)">
+      ${book(750, 1320, 720, 120, P.teal, -2)}
+      ${book(730, 1200, 660, 116, P.mustard, 3)}
+      ${book(760, 1084, 600, 112, P.burgundy, -2)}
+      <path d="M 760 980 L 760 1110 L 790 1080 L 820 1110 L 820 970" fill="${P.red}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+      ${openBook(750, 920, 1.55)}
+    </g>
+    ${text("hold on,", 750, 300, 230, "Caveat", c.bookAccent)}
+    ${text("I&#8217;M AT THE", 750, 1560, 150, "DM Serif Display", c.book, { weight: 400, ls: 8 })}
+    ${text("GOOD PART", 750, 1760, 210, "DM Serif Display", c.book, { weight: 400, ls: 6 })}`,
+
+  // Option B (not picked): one big open book with a bookmark ribbon, and "reading lines" glowing off the page.
+  "book-lover-everyday-b": (c) => `
+    <g stroke="${c.bookAccent}" stroke-width="22" stroke-linecap="round">
+      <path d="M 750 440 L 750 560"/><path d="M 470 500 L 540 600"/><path d="M 1030 500 L 960 600"/><path d="M 280 640 L 400 700"/><path d="M 1220 640 L 1100 700"/>
+    </g>
+    <path d="M 760 1140 L 760 1330 L 800 1290 L 840 1330 L 840 1120" fill="${P.burgundy}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${openBook(750, 1000, 2.6)}
+    ${text("hold on,", 750, 300, 230, "Caveat", c.bookAccent)}
+    ${text("I&#8217;M AT THE", 750, 1560, 150, "DM Serif Display", c.book, { weight: 400, ls: 8 })}
+    ${text("GOOD PART", 750, 1760, 210, "DM Serif Display", c.book, { weight: 400, ls: 6 })}`,
+
+  // Option C (not picked): an open book resting on a two-book stack, with one book standing up beside it.
+  "book-lover-everyday-c": (c) => `
+    ${[[230, 560, 1.2, P.gold], [1270, 540, 1.4, P.mustard]].map(([x, y, s, col]) => sparkle(x, y, s, col)).join("")}
+    ${book(750, 1320, 760, 120, P.burgundy, 0)}
+    ${book(750, 1200, 700, 116, P.teal, -2)}
+    ${openBook(600, 1000, 1.35)}
+    <g transform="translate(1080 1140) rotate(-8)">
+      <rect x="-60" y="-300" width="120" height="300" rx="14" fill="${P.mustard}" stroke="${INK}" stroke-width="10"/>
+      <rect x="-60" y="-300" width="120" height="300" rx="14" fill="none" stroke="${INK}" stroke-width="10"/>
+      <path d="M -60 -240 l 120 0 M -60 -60 l 120 0" stroke="${INK}" stroke-width="8"/>
+      <rect x="-30" y="-210" width="60" height="120" rx="6" fill="none" stroke="${P.cream}" stroke-width="8"/>
+    </g>
+    ${text("hold on,", 750, 300, 230, "Caveat", c.bookAccent)}
+    ${text("I&#8217;M AT THE", 750, 1560, 150, "DM Serif Display", c.book, { weight: 400, ls: 8 })}
+    ${text("GOOD PART", 750, 1760, 210, "DM Serif Display", c.book, { weight: 400, ls: 6 })}`,
+
   "dachshund-extra-long-cheer": (c) => `
     ${[[200, 560, 1.1], [1300, 520, 1.3], [330, 760, 0.7], [1180, 760, 0.8], [760, 520, 0.6]].map(([x, y, s]) => snowflake(x, y, s, c.snow)).join("")}
     ${sparkle(560, 610, 0.7, P.gold)}${sparkle(910, 560, 0.55, P.gold)}
