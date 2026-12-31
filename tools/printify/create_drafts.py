@@ -13,6 +13,8 @@ from the listing file), so the daily listing check and publish_drafts.py know it
 Each PLAN line also gets "christmas": True/False, taken from the draft's "christmas" key below (set it from the
 Boss's decision). If a draft has no key, the Christmas-word guess from publish_drafts.py is written instead and
 the run says so, so publish_drafts.py --no-christmas never has to guess from words.
+A draft with "hold": True (a later-month design the Boss hasn't added to "publish" yet) gets "hold": True on its PLAN
+line too, and publish_drafts.py leaves it out until that key is removed.
 
 Usage:  python3 tools/printify/create_drafts.py            # dry run: prints the plan
         python3 tools/printify/create_drafts.py --apply    # creates the drafts in Printify (unpublished)
@@ -46,6 +48,12 @@ DRAFTS = {
                                              "listing": "media/final/winter-cat-snow-complaint-listing.md", "christmas": False},
     "winter-cat-snow-complaint-hoodie": {"design": "winter-cat-snow-complaint", "template": "6afe7383e4ef99a85e0e3703",
                                          "listing": "media/final/winter-cat-snow-complaint-hoodie-listing.md", "christmas": False},
+    # Everyday book "hold on, I'm at the good part" (Boss, 2026-12-28 decision): for February, so "hold": True keeps it
+    # out of the owner's waiting "publish" (publish_drafts.py skips held drafts). Remove the hold in PLAN when the Boss says so.
+    "book-lover-everyday-sweatshirt": {"design": "book-lover-everyday", "template": "6afe7383e2d8ea21e80fa55f",
+                                       "listing": "media/final/book-lover-everyday-listing.md", "christmas": False, "hold": True},
+    "book-lover-everyday-hoodie": {"design": "book-lover-everyday", "template": "6afe7383e4ef99a85e0e3703",
+                                   "listing": "media/final/book-lover-everyday-hoodie-listing.md", "christmas": False, "hold": True},
 }
 # Colors to add to a live product (owner approval needed; this file only prints the plan).
 ADD_COLORS = {"6afe724a0ef5a611d100eb27": {"from": "6afe7383e2d8ea21e80fa55f", "design": "holiday-cat-ornament-remover"}}
@@ -65,9 +73,12 @@ def plan_line(pid, key, cfg, title=None, tags=None, desc=None, today=None):
     """The PLAN line for a new draft: on one line (publish_drafts.py flips its "draft" flag), copy from its listing file."""
     day = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).date().isoformat()  # US Central (standard time)
     entry = f'{{"design": {json.dumps(cfg["design"])}, "draft": True, "christmas": {christmas_flag(cfg, title)[0]}, '
+    if cfg.get("hold"): entry += '"hold": True, '  # publish_drafts.py leaves held drafts out of the owner's "publish"
     entry += f'"listing": {json.dumps(cfg["listing"])}}}' if "listing" in cfg else \
              f'"title": {json.dumps(title)}, "tags": {json.dumps(tags)}, "desc": {json.dumps(desc)}}}'
-    return f"    # {key}, created unpublished by create_drafts.py on {day}. publish_drafts.py sets \"draft\": False once the owner says \"publish\".\n" \
+    after = "ON HOLD: left out of \"publish\" until the Boss removes \"hold\"." if cfg.get("hold") else \
+            "publish_drafts.py sets \"draft\": False once the owner says \"publish\"."
+    return f"    # {key}, created unpublished by create_drafts.py on {day}. {after}\n" \
            f'    "{pid}": {entry},\n'
 
 
@@ -138,6 +149,7 @@ def make_drafts():
         print("  dark file on:", sorted({col[i]['title'] for i in dark}), "| light file on:", sorted({col[i]['title'] for i in light}))
         print("  prices copied:", sorted({f"${v['price']/100:.2f}" for v in en}), f"| {len(en)} sizes/colors")
         print("  christmas: %s (%s)" % christmas_flag(cfg, title))
+        if cfg.get("hold"): print("  hold: True (publish_drafts.py will leave it out of the owner's \"publish\")")
         if APPLY:
             r = call("POST", f"/shops/{SHOP}/products.json", body)
             print(f"  CREATED unpublished: {r['id']}")

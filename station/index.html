@@ -155,14 +155,14 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "29 Dec 2026, after the nightly run";
+const SNAPSHOT = "30 Dec 2026, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 4, lessons: 127, reports: 7, approved: 19, denied: 49, prospects: 26, drafts: 24, finals: 12, mediaDrafts: 17, mediaFinals: 46 };
+const COUNTS = { conveyor: 5, lessons: 131, reports: 7, approved: 19, denied: 49, prospects: 26, drafts: 24, finals: 12, mediaDrafts: 17, mediaFinals: 48 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "29 Dec 2026",
+  updated: "30 Dec 2026",
   next: [
     ["Tell Claude “publish” whenever you're ready. It puts up 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80. Sooner is better: winter sells through January.", "when ready"],
     ["Post the free Pinterest pins, 1 or 2 a day. They're in media/final/pinterest/, with steps. Book pins first.", "5 min a day"],
@@ -175,15 +175,15 @@ const TODO = {
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
   core: { manager: "Boss", doing: "Approved one new idea: an everyday book design (sweatshirt and hoodie, no season words) to sell from February. Dropped Valentine's Day: none of the ideas had real sales. Set the Dec 28 to Jan 3 money plan.", why: "Book designs keep selling for other shops all year; winter and holiday wording doesn't.", next: "The Artist draws it tomorrow, as unpublished drafts. You: “publish”, pins, then small ads (or “no ads”).", updated: "Dec 28, 9:30 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 127 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 29, 9:30 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 131 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 30, 9:30 pm" },
   research: { manager: "Lab Manager", doing: "Rechecked Valentine's Day: all 4 ideas denied (no real sales counts). One everyday book sweatshirt keeps showing 50 to 100+ bought a month. Printify's Valentine cut-off isn't published; working date about Jan 27.", why: "So we make what sells, not what last year's lists showed.", next: "One last Valentine check Jan 1 or 2; if there are still no counts, Valentine's Day is dropped for 2027.", updated: "Dec 28, 9:30 pm" },
   prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
-  art: { manager: "Studio Manager", doing: "Finished the everyday book design: “hold on, I'm at the good part” over a stack of books, in dark-shirt and light-shirt versions, with 10 sweatshirt and hoodie previews. A web search found no brand or trademark using the phrase.", why: "The Boss approved it on the Scout's findings: book designs sell all year.", next: "Hand-off to the Media Bay for listing words; then it becomes unpublished drafts for your OK.", updated: "Dec 29, 9:30 pm" },
-  media: { manager: "Bay Manager", doing: "Next: listing words (title, 13 tags, description) for the new “good part” book design. Pinterest pins still ready for you to post.", why: "Pins are free and the shop needs to be seen.", next: "Write the listing words tomorrow night.", updated: "Dec 29, 9:30 pm" },
-  sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden, 7 drafts waiting. 0 orders Dec 21 to 27. The Christmas cat is still showing.", why: "Nothing goes live or comes down without your OK.", next: "You: “publish” for the 4 winter listings, and “hide the Christmas cat” whenever you like.", updated: "Dec 28, 9:30 pm" },
+  art: { manager: "Studio Manager", doing: "Finished: the “good part” book design, now handed on. Resting.", why: "No new design is waiting.", next: "Wait for the Boss's next pick.", updated: "Dec 30, 9:30 pm" },
+  media: { manager: "Bay Manager", doing: "Wrote the listing words for the “good part” sweatshirt and hoodie: titles, 13 tags each, descriptions, with no season words.", why: "So the new design is ready to list in February.", next: "Pins for it in February. The other Pinterest pins are still ready for you to post.", updated: "Dec 30, 9:30 pm" },
+  sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden. 9 unpublished drafts: the 4 winter ones wait for your “publish”, and the 2 new “good part” ones are on hold for February. The Christmas cat is still showing.", why: "Nothing goes live or comes down without your OK.", next: "You: “publish” for the 4 winter listings, and “hide the Christmas cat” whenever you like.", updated: "Dec 30, 9:30 pm" },
   observatory: { manager: "Finance Chief", doing: "Weekly review: sixth week with 0 sales and $0 spent. Profit per sale unchanged; ad limits hold ($3.29 sweatshirt, $4.76 hoodie). Dec 28 to Jan 3 plan: at most about $22, and only with your OK. Investment pool: $0, share not set.", why: "Without pins or ads, the shop isn't being seen.", next: "Next weekly review Jan 4.", updated: "Dec 28, 9:30 pm" },
-  fixit: { manager: "Division Manager", doing: "Practice-ran “publish” and “hide the Christmas cat”: both ready, and the hide no longer waits for a date. The to-do date checker now warns “ends tonight” on a deadline's last day.", why: "So the Boss catches a deadline the night it ends, not the day after.", next: "Waits on your “publish” or “hide the Christmas cat”. Next check Dec 30.", updated: "Dec 27, 9:30 pm" },
-  vault: { manager: "Vault Manager", doing: "Tuesday's report: nothing passed. Moderna fell 6.4% with no news found. Four stocks overheated (Cisco, Roblox, Verizon, AT&T). Trump now says the chip export bill will become law without his signature.", why: "You asked for daily market facts. The safe stays at $0.", next: "Fed minutes Wednesday; normal hours Thu Dec 31; closed Fri Jan 1.", updated: "Dec 29, 9:30 pm" },
+  fixit: { manager: "Division Manager", doing: "Set up the “good part” sweatshirt and hoodie as unpublished Printify drafts, on hold, so “publish” still means only the 4 winter listings. Listing check: 15 OK.", why: "So February's design is ready without anything going live early.", next: "The Boss decides when the hold comes off. Next check Jan 2.", updated: "Dec 30, 9:30 pm" },
+  vault: { manager: "Vault Manager", doing: "Wednesday's report: nothing passed. The market dipped slightly after Monday's US strike on Cuba (S&P fund down 0.2%, then 0.3%). Four stocks still overheated (Cisco, Roblox, Verizon, AT&T).", why: "You asked for daily market facts. The safe stays at $0.", next: "Thursday's report; closed Fri Jan 1; then Sunday's week-ahead and Monday Jan 4.", updated: "Dec 30, 9:30 pm" },
 };
 
 // status: active = built and has work in it, empty = built but nothing made yet, planned = not built yet

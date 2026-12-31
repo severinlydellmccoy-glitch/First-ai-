@@ -13,6 +13,8 @@ Order (decisions/2026-11-30-decisions.md, owner-todo item 1):
      in PLAN order: non-Christmas ones with step 1 and 2's group, Christmas ones after step 3.
      A draft counts as Christmas if its PLAN entry says "christmas": True, or if its design name or title has a
      Christmas word (christmas, xmas, holiday, santa, ornament, reindeer, gingerbread). "christmas": False overrides the guess.
+     A draft with "hold": True on its PLAN line (a later-month design, e.g. the everyday book for February) is left
+     out entirely and listed as "on hold"; remove that key when the Boss adds it to "publish".
 
 Safety: a product is skipped if the listing check (check_listings.py) finds anything wrong with it, if it is
 stuck publishing, or if it is already on Etsy. Prices of existing products are never changed. Nothing is deleted.
@@ -59,9 +61,14 @@ def full_order():
     Christmas after the named Christmas ones), so a new draft from create_drafts.py needs no edit here."""
     named = {pid for pid, _, _ in ORDER}
     extra = [(pid, "new draft: " + (cfg.get("title") or cfg.get("design", pid))[:45], is_christmas(cfg))
-             for pid, cfg in PLAN.items() if cfg.get("draft") and pid not in named]
+             for pid, cfg in PLAN.items() if cfg.get("draft") and not cfg.get("hold") and pid not in named]
     first = [o for o in ORDER if not o[2]] + [o for o in extra if not o[2]]
     return first + [o for o in ORDER if o[2]] + [o for o in extra if o[2]]
+
+
+def held_drafts():
+    """Drafts with "hold": True on their PLAN line: made for a later month, left out of the owner's "publish"."""
+    return [f"{(cfg.get('title') or cfg.get('design', pid))[:45]} ({pid})" for pid, cfg in PLAN.items() if cfg.get("draft") and cfg.get("hold")]
 
 
 def mark_published(pid):
@@ -132,6 +139,8 @@ def main():
     order = full_order()
     found = [n for pid, n, _ in order if pid not in {o[0] for o in ORDER}]
     if found: print(f"Found {len(found)} draft(s) in fix_listings.py beyond the Boss's named list: " + "; ".join(found))
+    held = held_drafts()
+    if held: print(f"On hold, NOT in this publish ({len(held)}; remove \"hold\": True in fix_listings.py when the Boss adds them): " + "; ".join(held))
     for pid, name, xmas in order:
         if xmas and NO_XMAS: continue
         results.append((name, do_draft(pid, name)))
