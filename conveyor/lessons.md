@@ -2,6 +2,7 @@
 
 Short, practical lessons from real work. Newest first. Format: `- YYYY-MM-DD (agent): lesson`.
 
+- 2026-12-31 (analyst): When the Scout's 3-day trigger lands the night before an open item's set check date (Valentine counts due Jan 1 or 2), run it on the set date instead; a day later gives more 'bought in past month' signal, and the Boss's small open items can ride along on that run or the next Monday's instead of getting a separate run.
 - 2026-12-31 (market-watcher): A search summary of a big release (the Fed minutes) blends widely reported points with one-outlet figures (a "neutral rate", rate-rise odds); list each number with the sources that carry it and keep only those with two, and check the index move against FMP SPY before tying it to the news.
 - 2026-12-30 (problem-solver): When a script picks up new items by itself (publish_drafts.py adds every non-Christmas draft), give it an explicit opt-out key written at creation time (`"hold": True` from create_drafts.py) rather than relying on a season flag; then check the dry runs both ways list the same steps as before, with the held items shown on their own line.
 - 2026-12-30 (producer): For a season-free design, scan the parsed title, tags and description (the same split `fix_listings.py` uses) for season words with one regex before handing off; words like "cozy" and "warm" carry over from winter listings by habit, so leave them out of the copy too.
