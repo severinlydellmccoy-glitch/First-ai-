@@ -155,29 +155,29 @@ a { color: var(--live); }
 
 <script>
 const REPO = "https://github.com/severinlydellmccoy-glitch/First-ai-/tree/main/";
-const SNAPSHOT = "31 Dec 2026, after the nightly run (quiet night)";
+const SNAPSHOT = "1 Jan 2027, after the nightly run";
 
 // Real counts from the repository. Belts, bins and the idea board show these numbers.
-const COUNTS = { conveyor: 4, lessons: 133, reports: 7, approved: 19, denied: 49, prospects: 26, drafts: 24, finals: 12, mediaDrafts: 17, mediaFinals: 48 };
+const COUNTS = { conveyor: 4, lessons: 136, reports: 8, approved: 19, denied: 52, prospects: 26, drafts: 24, finals: 12, mediaDrafts: 17, mediaFinals: 48 };
 
 // The Boss's to-do list for the owner (from decisions/owner-todo.md).
 const TODO = {
-  updated: "31 Dec 2026",
+  updated: "1 Jan 2027",
   next: [
     ["Tell Claude “publish” whenever you're ready. It puts up 4 winter listings (winter cat and Blanket Cocoa, sweatshirt and hoodie). About $0.80. Sooner is better: winter sells through January.", "when ready"],
     ["Post the free Pinterest pins, 1 or 2 a day. They're in media/final/pinterest/, with steps. Book pins first.", "5 min a day"],
     ["Check two Etsy settings, then start $3-a-day ads on the book sweatshirt and hoodie, or tell Claude “no ads”.", "10 minutes"],
   ],
-  done: ["Weekly money review: 0 orders, $0 spent", "Valentine ideas rechecked: none had real sales", "Everyday book design approved for February"],
+  done: ["Valentine's Day dropped for 2027 (no real sales found)", "“Good part” book drafts made, on hold until Feb 1", "Weekly money review: 0 orders, $0 spent"],
   goal: "Winter listings live in January; first sale from pins or small ads.",
 };
 
 // Room managers' reports, rewritten by the nightly cycle from what really happened. doing / why / next / updated.
 const REPORTS = {
-  core: { manager: "Boss", doing: "Approved one new idea: an everyday book design (sweatshirt and hoodie, no season words) to sell from February. Dropped Valentine's Day: none of the ideas had real sales. Set the Dec 28 to Jan 3 money plan.", why: "Book designs keep selling for other shops all year; winter and holiday wording doesn't.", next: "The Artist draws it tomorrow, as unpublished drafts. You: “publish”, pins, then small ads (or “no ads”).", updated: "Dec 28, 9:30 pm" },
-  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 133 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Dec 31, 9:30 pm" },
-  research: { manager: "Lab Manager", doing: "Rechecked Valentine's Day: all 4 ideas denied (no real sales counts). One everyday book sweatshirt keeps showing 50 to 100+ bought a month. Printify's Valentine cut-off isn't published; working date about Jan 27.", why: "So we make what sells, not what last year's lists showed.", next: "One last Valentine check Jan 1 or 2; if there are still no counts, Valentine's Day is dropped for 2027.", updated: "Dec 28, 9:30 pm" },
-  prospecting: { manager: "Hub Manager", doing: "Resting. Service ideas wait until January.", why: "Nothing new to check.", next: "Short checks only until January.", updated: "Nov 30, 10:00 pm" },
+  core: { manager: "Boss", doing: "Dropped Valentine's Day for 2027: three checks found no real sales. The “good part” book drafts stay on hold until the Feb 1 run. The Prospector restarts Jan 5.", why: "Only make what people are actually buying.", next: "Mon Jan 4: weekly finance run and the next money plan. You: “publish”, pins, then small ads (or “no ads”).", updated: "Jan 1, 9:30 pm" },
+  rules: { manager: "Rules Keeper", doing: "Holding 6 rules. The conveyor now has 136 shared lessons.", why: "Every agent reads them before working.", next: "Nothing to do.", updated: "Jan 1, 9:30 pm" },
+  research: { manager: "Lab Manager", doing: "Last Valentine check: still no sales counts from this season, so Valentine's Day is dropped. One new lead to check next week: an everyday anti-social cat hoodie (needs the listing named and the wording checked against brands).", why: "So we make what sells, not what last year's lists showed.", next: "Weekly report next week, with the cat lead checked properly.", updated: "Jan 1, 9:30 pm" },
+  prospecting: { manager: "Hub Manager", doing: "Restarting in January: the Boss scheduled the first run for Tue Jan 5.", why: "Service ideas were paused over the holidays.", next: "Tue Jan 5: fresh service ideas, sent past the three judges. Anything needing an account or money comes to you only as a recommendation.", updated: "Jan 1, 9:30 pm" },
   art: { manager: "Studio Manager", doing: "Finished: the “good part” book design, now handed on. Resting.", why: "No new design is waiting.", next: "Wait for the Boss's next pick.", updated: "Dec 30, 9:30 pm" },
   media: { manager: "Bay Manager", doing: "Wrote the listing words for the “good part” sweatshirt and hoodie: titles, 13 tags each, descriptions, with no season words.", why: "So the new design is ready to list in February.", next: "Pins for it in February. The other Pinterest pins are still ready for you to post.", updated: "Dec 30, 9:30 pm" },
   sales: { manager: "Dock Manager", doing: "5 live listings, sticker hidden. 9 unpublished drafts: the 4 winter ones wait for your “publish”, and the 2 new “good part” ones are on hold for February. The Christmas cat is still showing.", why: "Nothing goes live or comes down without your OK.", next: "You: “publish” for the 4 winter listings, and “hide the Christmas cat” whenever you like.", updated: "Dec 30, 9:30 pm" },

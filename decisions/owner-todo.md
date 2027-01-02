@@ -1,6 +1,6 @@
 # Owner to-do list
 
-Last updated: 2026-12-28 by the Boss (today's changes: `decisions/2026-12-28-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-28-finance-decisions.md`).
+Last updated: 2027-01-01 by the Boss (today's changes: `decisions/2027-01-01-boss-decision.md`; money lines from the Finance Chief, `finance/2026-12-28-finance-decisions.md`).
 
 Tick a box by changing `[ ]` to `[x]`, or tell Claude "done". Nothing goes live and no price changes until you say so. For listings, write the word **"publish"**.
 
@@ -19,7 +19,7 @@ Dates: publish **whenever you're ready**. Ads stop **2 weeks after the day you s
 
 ## Money ($25 to $50 a week, you approve every purchase)
 
-- [ ] **Week of Dec 28 to Jan 3 (at most about $22).** Recommendation: yes, in this order.
+- [ ] **Week of Dec 28 to Jan 3 (ends Sun Jan 3; at most about $22).** Recommendation: yes, in this order.
   1. "Publish" the 4 winter cat and Blanket Cocoa items, if you say so (about $0.80).
   2. Post the pins ($0), book pins first.
   3. Etsy Ads at $3 a day, **only on the book sweatshirt and hoodie** (plus Blanket Cocoa once it's published), after the two settings (at most about $21 this week).
@@ -57,13 +57,14 @@ Dates: publish **whenever you're ready**. Ads stop **2 weeks after the day you s
 - [x] Dachshund, second book design and winter cat: designs, copy and drafts (Nov 21 to 25). Our printer identified: Printify Choice (Nov 24).
 - [x] Tote and candle price drop traced. Cyber Week check: no Etsy fee change (Nov 25 to 26).
 - [x] Weekly money checks (Nov 30 to Dec 28): 0 orders, $0 spent. Week of Dec 21 to 27: 0 orders, $0 spent, nothing approved. Christmas drafts wait for next year. The "publish" and "hide the Christmas cat" commands are ready.
-- [x] Valentine and January books recheck (Dec 28): no Valentine idea passed; one everyday book design approved for February. Claude makes the art and drafts; you only say "publish" later.
+- [x] Everyday book design "hold on, I'm at the good part": art, copy and unpublished drafts made (Dec 29 to 30).
+- [x] Last Valentine check (Jan 1): no real sales counts, so Valentine's Day is dropped for 2027.
 
 ## Not now
 
 - Christmas drafts (cat hoodie, dachshund, black and navy cat) and the Gingerbread design: next October.
-- Valentine's designs: dropped for 2027, unless Claude's last check on Jan 1 or 2 finds real sales counts.
-- Everyday book design (new): Claude is making it now, to sell from February. Nothing for you to do yet.
-- Everyday dachshund, pet-name sweatshirt, Fiverr / Upwork: January.
+- Valentine's designs: dropped for 2027.
+- Everyday book design "hold on, I'm at the good part": drafts made, on hold for February, nothing for you to do. On Mon Feb 1 Claude adds it to your "publish" list. It still goes live only when you say "publish".
+- Everyday dachshund, pet-name sweatshirt, Fiverr / Upwork: Claude re-checks these in January (from Tue Jan 5). Nothing for you to do unless Claude asks.
 - Economy shipping: January.
 - Mugs and low-price products: not until one makes $6 a sale.
